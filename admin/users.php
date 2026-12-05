@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
 require_admin();
-$me = current_user();
+$me = current_admin();
 $roles = q("SELECT id, name FROM roles ORDER BY id")->fetchAll();
 $errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

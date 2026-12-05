@@ -22,6 +22,7 @@
                 <li><a href="<?= url('public/posts.php') ?>">Bài viết</a></li>
                 <li><a href="<?= url('public/pests.php') ?>">Tra cứu sâu bệnh</a></li>
                 <li><a href="<?= url('public/calendar.php') ?>">Lịch canh tác</a></li>
+                <li><a href="<?= url('public/community.php') ?>">Kinh nghiệm cộng đồng</a></li>
             </ul>
         </nav>
 

@@ -146,3 +146,15 @@ function delete_image_file($name) {
     $p = config()['upload_dir'] . basename($name);
     if (is_file($p)) @unlink($p);
 }
+function delete_image_file_if_unused($name) {
+    if (!$name) return false;
+    $name = basename($name);
+    $used = q("SELECT EXISTS(
+                   SELECT 1 FROM images WHERE file_path=?
+                   UNION ALL
+                   SELECT 1 FROM posts WHERE thumbnail=? OR content LIKE ?
+               )", [$name, $name, '%[[image:' . $name . ']]%'])->fetchColumn();
+    if ($used) return false;
+    delete_image_file($name);
+    return true;
+}

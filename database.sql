@@ -191,3 +191,7 @@ INSERT IGNORE INTO growth_stages (name, slug, sort_order) VALUES
   ('Sinh trưởng thân lá', 'sinh-truong', 4),
   ('Ra hoa, đậu quả', 'ra-hoa-dau-qua', 5),
   ('Thu hoạch', 'thu-hoach', 6);
+
+-- Sau khi import file này, import database_personalization_migration.sql để bật
+-- tài khoản người trồng, hồ sơ vườn, lịch sử canh tác và đúng 5 nhóm giống hỗ trợ.
+-- Import thêm database_comments_migration.sql để bật bình luận dưới bài viết.

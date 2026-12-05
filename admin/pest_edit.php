@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             foreach ($chosen as $sid) {
                 if (q("SELECT id FROM symptoms WHERE id = ?", [$sid])->fetch()) q("INSERT INTO pest_symptoms (pest_id, symptom_id) VALUES (?,?)", [$id, $sid]);
             }
-            foreach ($uploaded as $u) q("INSERT INTO images (file_path, alt_text, pest_id, uploaded_by) VALUES (?,?,?,?)", [$u, $data['name'], $id, current_user()['id']]);
+            foreach ($uploaded as $u) q("INSERT INTO images (file_path, alt_text, pest_id, uploaded_by) VALUES (?,?,?,?)", [$u, $data['name'], $id, current_admin()['id']]);
             $toDelete = [];
             foreach (array_map('intval', (array)($_POST['delete_images'] ?? [])) as $imgId) {
                 $fp = q("SELECT file_path FROM images WHERE id = ? AND pest_id = ?", [$imgId, $id])->fetchColumn();

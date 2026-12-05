@@ -50,7 +50,7 @@ require __DIR__ . '/../includes/header.php';
   </a>
   <a class="feature-card feature-calendar" href="<?= url('public/calendar.php') ?>">
     <span class="feature-icon">▦</span><span class="feature-index">03 / THEO DÕI</span>
-    <h2>Lịch canh tác</h2><p>Lập các mốc chăm sóc dự kiến từ ngày gieo hạt.</p><span class="feature-link">Tạo lịch của bạn <b>↗</b></span>
+    <h2>Khu vườn của bạn</h2><p>Đăng nhập để lưu vụ, theo dõi sâu bệnh và xem gợi ý theo giống cùng lịch sử khu vườn.</p><span class="feature-link">Mở lịch cá nhân <b>↗</b></span>
   </a>
 </section>
 
@@ -88,9 +88,8 @@ require __DIR__ . '/../includes/header.php';
 
 <section class="latest-section mb-5">
   <div class="section-heading"><div><span class="eyebrow">ĐỌC VÀ ÁP DỤNG</span><h2>Bài viết dành cho khu vườn của bạn</h2></div><a class="text-link" href="<?= url('public/posts.php') ?>">Đọc thư viện <b>→</b></a></div>
-  <?php if (!$latest): ?><div class="empty-library"><span>✳</span><div><h3>Thư viện đang chờ những bài viết đầu tiên</h3><p>Các bài hướng dẫn đã được biên tập sẽ xuất hiện tại đây.</p></div><a href="<?= url('admin/login.php') ?>">Mở trang quản trị →</a></div>
-  <?php else: ?><div class="row g-4"><?php foreach ($latest as $p) include __DIR__ . '/_card.php'; ?></div><?php endif; ?>
+  <?php if ($latest): ?><div class="row g-4"><?php foreach ($latest as $p) include __DIR__ . '/_card.php'; ?></div><?php endif; ?>
 </section>
 
-<section class="source-note"><span class="source-mark">i</span><p>Thông tin trên trang mang tính tham khảo. Hãy quan sát điều kiện vườn, giống cây và thời tiết địa phương; khi cần xử lý dịch hại, tham khảo cán bộ khuyến nông và hướng dẫn trên nhãn sản phẩm.</p><span class="source-stats"><?= $stats['posts'] ?> bài · <?= $stats['pests'] ?> hồ sơ · <?= $stats['stages'] ?> giai đoạn</span></section>
+<section class="source-note"><span class="source-mark">i</span><p>Thông tin trên trang mang tính tham khảo. Hãy quan sát điều kiện vườn, giống cây và thời tiết địa phương; khi cần xử lý dịch hại, tham khảo cán bộ khuyến nông và hướng dẫn trên nhãn sản phẩm.</p></section>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -9,6 +9,18 @@ erDiagram
     pests ||--o{ pest_symptoms : "co"
     symptoms ||--o{ pest_symptoms : "thuoc"
     symptoms ||--o{ symptom_body_parts : "co"
+    users ||--o| garden_profiles : "co ho so"
+    users ||--o{ garden_plans : "theo doi"
+    tomato_varieties ||--o{ garden_plans : "duoc chon"
+    garden_plans ||--o{ garden_plan_tasks : "ghi tien do"
+    garden_plans ||--o{ garden_observations : "ghi nhan"
+    users ||--o{ garden_observations : "tao"
+    pests ||--o{ garden_observations : "tham chieu"
+    users ||--o{ garden_contributions : "dong gop"
+    users ||--o{ garden_contributions : "duyet"
+    posts ||--o{ post_comments : "duoc binh luan"
+    users ||--o{ post_comments : "viet binh luan"
+    users ||--o{ post_comments : "duyet binh luan"
     roles { int id PK  string name }
     users { int id PK  int role_id FK  string username  string password_hash  string full_name  string email  bool is_active }
     categories { int id PK  string name  string slug  int sort_order }
@@ -19,3 +31,10 @@ erDiagram
     symptom_body_parts { int symptom_id PK, FK  string body_part PK }
     pest_symptoms { int pest_id PK  int symptom_id PK }
     images { int id PK  string file_path  int post_id FK  int pest_id FK  int uploaded_by FK }
+    tomato_varieties { int id PK  string code  string name  string group_label  int harvest_min_days_after_transplant  int harvest_max_days_after_transplant }
+    garden_profiles { int user_id PK, FK  string broad_region  string growing_method }
+    garden_plans { int id PK  int user_id FK  int variety_id FK  string title  date sow_date  string stage_override  string status  date first_harvest_date  decimal yield_kg }
+    garden_plan_tasks { int plan_id PK, FK  string task_key PK  datetime completed_at }
+    garden_observations { int id PK  int plan_id FK  int user_id FK  int pest_id FK  string severity  text observation  date observed_at  date resolved_at }
+    garden_contributions { int id PK  int user_id FK  int reviewed_by FK  string kind  string status  string title  text body }
+    post_comments { int id PK  int post_id FK  int user_id FK  int reviewed_by FK  text body  string status  datetime created_at }

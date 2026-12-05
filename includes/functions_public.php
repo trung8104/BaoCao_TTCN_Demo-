@@ -62,7 +62,11 @@ function get_post_by_slug($slug) {
               WHERE p.slug = ? AND p.status = 'published'", [$slug])->fetch();
 }
 function get_post_images($postId) {
-    return q("SELECT * FROM images WHERE post_id = ? ORDER BY id", [$postId])->fetchAll();
+    return q("SELECT i.* FROM images i JOIN posts p ON p.id=i.post_id
+              WHERE i.post_id=?
+                AND (p.thumbnail IS NULL OR p.thumbnail<>i.file_path)
+                AND p.content NOT LIKE CONCAT('%[[image:', i.file_path, ']]%')
+              ORDER BY i.id", [$postId])->fetchAll();
 }
 function get_related_posts($post, $limit = 3) {
     return q("SELECT id, title, slug, thumbnail FROM posts
@@ -78,7 +82,8 @@ function count_view($postId) {
 // Tra cứu sâu bệnh: q (tên), type (pest|disease), symptoms (mảng id). Xếp theo số triệu chứng khớp.
 function search_pests($f) {
     $params = []; $join = ''; $matchSel = '0 AS matched';
-    $sym = array_values(array_filter(array_map('intval', $f['symptoms'] ?? [])));
+    $rawSymptoms = is_array($f['symptoms'] ?? null) ? $f['symptoms'] : [];
+    $sym = array_values(array_unique(array_filter(array_map(fn($value) => is_scalar($value) ? (int)$value : 0, $rawSymptoms))));
     if ($sym) {
         $in = implode(',', array_fill(0, count($sym), '?'));
         $join = "LEFT JOIN pest_symptoms ps ON ps.pest_id = p.id AND ps.symptom_id IN ($in)";

@@ -10,7 +10,9 @@
 //
 // CSS của file này: mục "3. HEADER" trong assets/css/style.css
 // =====================================================================
-require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/auth.php';
+$siteUser = current_user();
+$siteAdmin = current_admin();
 
 // Dấu ?? nghĩa là "nếu biến chưa được đặt thì dùng giá trị phía sau"
 $active = $active ?? '';
@@ -84,6 +86,12 @@ $menu = [
                         placeholder="Tìm bài viết, sâu bệnh…" value="<?= e($_GET['q'] ?? '') ?>">
                     <button class="site-search__button" type="submit">Tìm</button>
                 </form>
+                <?php if (!$siteAdmin): ?>
+                    <a class="header-account-link" href="<?= url('public/account.php') ?>"><?= $siteUser ? 'Tài khoản' : 'Đăng nhập' ?></a>
+                <?php endif; ?>
+                <?php if ($siteAdmin): ?>
+                    <a class="header-account-link" href="<?= url('admin/index.php') ?>">Quản trị</a>
+                <?php endif; ?>
             </div>
 
         </div>

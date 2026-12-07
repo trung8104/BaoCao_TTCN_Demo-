@@ -1,15 +1,45 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
 require_login();
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delete') {
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_verify();
-    $id = (int)$_POST['id'];
-    $files = q("SELECT file_path FROM images WHERE pest_id = ?", [$id])->fetchAll(PDO::FETCH_COLUMN);
-    q("DELETE FROM pests WHERE id = ?", [$id]);
-    foreach ($files as $f) delete_image_file($f);
-    flash('success', 'Đã xóa sâu bệnh.');
-    redirect('admin/pests.php');
+    $action = $_POST['action'] ?? '';
+
+    if ($action === 'delete_all') {
+        $pdo = db();
+        $pdo->beginTransaction();
+        try {
+            $files = q("SELECT file_path FROM images WHERE pest_id IS NOT NULL")->fetchAll(PDO::FETCH_COLUMN);
+            $deleted = q("DELETE FROM pests")->rowCount();
+            $pdo->commit();
+            foreach ($files as $file) delete_image_file($file);
+            flash($deleted ? 'success' : 'info', $deleted ? 'Đã xóa tất cả sâu bệnh.' : 'Không có sâu bệnh nào để xóa.');
+        } catch (PDOException $ex) {
+            if ($pdo->inTransaction()) $pdo->rollBack();
+            flash('error', 'Không thể xóa tất cả sâu bệnh.');
+        }
+        redirect('admin/pests.php');
+    }
+
+    if ($action === 'delete') {
+        $id = (int)($_POST['id'] ?? 0);
+        $pdo = db();
+        $pdo->beginTransaction();
+        try {
+            $files = q("SELECT file_path FROM images WHERE pest_id = ?", [$id])->fetchAll(PDO::FETCH_COLUMN);
+            q("DELETE FROM pests WHERE id = ?", [$id]);
+            $pdo->commit();
+            foreach ($files as $file) delete_image_file($file);
+            flash('success', 'Đã xóa sâu bệnh.');
+        } catch (PDOException $ex) {
+            if ($pdo->inTransaction()) $pdo->rollBack();
+            flash('error', 'Không thể xóa sâu bệnh.');
+        }
+        redirect('admin/pests.php');
+    }
 }
+
 $page_title = 'Sâu bệnh'; $active = 'pests';
 $qs = trim($_GET['q'] ?? '');
 $params = []; $w = '1=1';
@@ -38,6 +68,12 @@ require __DIR__ . '/../includes/admin_header.php';
         <input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
         <button class="btn btn-sm btn-outline-danger">Xóa</button></form></td></tr>
   <?php endforeach; ?></tbody></table></div>
+<div class="d-flex justify-content-end mt-3">
+  <form method="post" data-confirm="Xóa tất cả sâu bệnh và các ảnh của chúng? Thao tác này không thể hoàn tác."><?= csrf_field() ?>
+    <input type="hidden" name="action" value="delete_all">
+    <button class="btn btn-danger">Xóa tất cả</button>
+  </form>
+</div>
 <?php
 function pest_type_label($t) { return $t === 'pest' ? 'Sâu hại' : 'Bệnh'; }
 require __DIR__ . '/../includes/admin_footer.php'; ?>

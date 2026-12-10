@@ -136,7 +136,14 @@ function save_uploaded_image($file) {
     $info = @getimagesize($file['tmp_name']);
     $types = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_GIF => 'gif', IMAGETYPE_WEBP => 'webp'];
     if (!$info || !isset($types[$info[2]])) throw new RuntimeException('Chỉ chấp nhận ảnh JPG, PNG, GIF hoặc WEBP.');
-    if (!is_dir($c['upload_dir'])) mkdir($c['upload_dir'], 0755, true);
+    if (!is_dir($c['upload_dir'])) {
+        if (!mkdir($c['upload_dir'], 0775, true) && !is_dir($c['upload_dir'])) {
+            throw new RuntimeException('Không tạo được thư mục lưu ảnh.');
+        }
+    }
+    if (!is_writable($c['upload_dir'])) {
+        throw new RuntimeException('Thư mục uploads không có quyền ghi. Hãy cấp quyền ghi cho thư mục uploads.');
+    }
     $name = bin2hex(random_bytes(8)) . '.' . $types[$info[2]];
     if (!move_uploaded_file($file['tmp_name'], $c['upload_dir'] . $name)) throw new RuntimeException('Không lưu được ảnh.');
     return $name;
@@ -145,4 +152,16 @@ function delete_image_file($name) {
     if (!$name) return;
     $p = config()['upload_dir'] . basename($name);
     if (is_file($p)) @unlink($p);
+}
+function delete_image_file_if_unused($name) {
+    if (!$name) return false;
+    $name = basename($name);
+    $used = q("SELECT EXISTS(
+                   SELECT 1 FROM images WHERE file_path=?
+                   UNION ALL
+                   SELECT 1 FROM posts WHERE thumbnail=? OR content LIKE ?
+               )", [$name, $name, '%[[image:' . $name . ']]%'])->fetchColumn();
+    if ($used) return false;
+    delete_image_file($name);
+    return true;
 }

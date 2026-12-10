@@ -133,14 +133,15 @@ CREATE TABLE IF NOT EXISTS pest_symptoms (
     FOREIGN KEY (symptom_id) REFERENCES symptoms(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 10. Anh gan voi bai viet hoac sau benh.
--- Moi anh chi gan voi mot trong hai loai doi tuong; PHP kiem tra quy tac nay.
+-- 10. Anh gan voi bai viet, sau benh hoac trieu chung.
+-- Moi anh chi gan voi mot trong ba loai doi tuong; PHP kiem tra quy tac nay.
 CREATE TABLE IF NOT EXISTS images (
   id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
   file_path   VARCHAR(255) NOT NULL,
   alt_text    VARCHAR(200) NULL,
   post_id     INT UNSIGNED NULL,
   pest_id     INT UNSIGNED NULL,
+  symptom_id  INT UNSIGNED NULL,
   uploaded_by INT UNSIGNED NULL,
   created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
@@ -148,6 +149,8 @@ CREATE TABLE IF NOT EXISTS images (
     FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
   CONSTRAINT fk_images_pest
     FOREIGN KEY (pest_id) REFERENCES pests(id) ON DELETE CASCADE,
+  CONSTRAINT fk_images_symptom
+    FOREIGN KEY (symptom_id) REFERENCES symptoms(id) ON DELETE CASCADE,
   CONSTRAINT fk_images_uploader
     FOREIGN KEY (uploaded_by) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -191,3 +194,7 @@ INSERT IGNORE INTO growth_stages (name, slug, sort_order) VALUES
   ('Sinh trưởng thân lá', 'sinh-truong', 4),
   ('Ra hoa, đậu quả', 'ra-hoa-dau-qua', 5),
   ('Thu hoạch', 'thu-hoach', 6);
+
+-- Sau khi import file này, import database_personalization_migration.sql để bật
+-- tài khoản người trồng, hồ sơ vườn, lịch sử canh tác và đúng 5 nhóm giống hỗ trợ.
+-- Import thêm database_comments_migration.sql để bật bình luận dưới bài viết.

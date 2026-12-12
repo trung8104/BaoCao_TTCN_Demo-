@@ -3,7 +3,7 @@
 // includes/footer.php – phần CUỐI của MỌI trang công khai
 // (đóng thẻ <main> mà header.php đã mở)
 //
-// CSS của file này: mục "4. FOOTER" trong assets/css/style.css
+// CSS của file này: mục "4. CHÂN TRANG" trong assets/css/style.css
 // =====================================================================
 ?>
 </main>
@@ -22,7 +22,7 @@
                 <li><a href="<?= url('public/posts.php') ?>">Bài viết</a></li>
                 <li><a href="<?= url('public/pests.php') ?>">Tra cứu sâu bệnh</a></li>
                 <li><a href="<?= url('public/calendar.php') ?>">Lịch canh tác</a></li>
-                <li><a href="<?= url('public/community.php') ?>">Kinh nghiệm cộng đồng</a></li>
+                <li><a href="<?= url('public/community.php') ?>">Góc cộng đồng</a></li>
             </ul>
         </nav>
 

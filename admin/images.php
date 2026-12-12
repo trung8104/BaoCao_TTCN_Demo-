@@ -19,7 +19,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
     $imageKind = $_POST['image_kind'] ?? '';
     if ($imageKind === 'thumbnail') {
         $fp = q("SELECT thumbnail FROM posts WHERE id=?", [$imageId])->fetchColumn();
-        if ($fp) q("UPDATE posts SET thumbnail=NULL WHERE id=?", [$imageId]);
+        if ($fp) {
+            q("UPDATE posts SET thumbnail=NULL WHERE id=?", [$imageId]);
+        }
     } else {
         $image = q("SELECT file_path,post_id FROM images WHERE id=?", [$imageId])->fetch();
         $fp = $image['file_path'] ?? null;
@@ -44,11 +46,17 @@ $active = 'images';
 // Đưa ảnh được dán trực tiếp vào nội dung bài viết cũ vào danh sách thư viện.
 $postsWithInlineImages = q("SELECT id,title,author_id,content FROM posts WHERE content LIKE '%[[image:%'")->fetchAll();
 foreach ($postsWithInlineImages as $inlinePost) {
-    if (!preg_match_all('/\[\[image:([a-f0-9]{16}\.(?:jpg|png|gif|webp))\]\]/', $inlinePost['content'], $inlineMatches)) continue;
+    if (!preg_match_all('/\[\[image:([a-f0-9]{16}\.(?:jpg|png|gif|webp))\]\]/', $inlinePost['content'], $inlineMatches)) {
+        continue;
+    }
     foreach (array_unique($inlineMatches[1]) as $inlineFile) {
-        if (!is_file(config()['upload_dir'] . $inlineFile)) continue;
+        if (!is_file(config()['upload_dir'] . $inlineFile)) {
+            continue;
+        }
         $exists = q("SELECT id FROM images WHERE post_id=? AND file_path=?", [(int)$inlinePost['id'], $inlineFile])->fetchColumn();
-        if (!$exists) q("INSERT INTO images (file_path,alt_text,post_id,uploaded_by) VALUES (?,?,?,?)", [$inlineFile, $inlinePost['title'], (int)$inlinePost['id'], $inlinePost['author_id'] ?: null]);
+        if (!$exists) {
+            q("INSERT INTO images (file_path,alt_text,post_id,uploaded_by) VALUES (?,?,?,?)", [$inlineFile, $inlinePost['title'], (int)$inlinePost['id'], $inlinePost['author_id'] ?: null]);
+        }
     }
 }
 
@@ -73,7 +81,9 @@ $librarySql = "SELECT 'thumbnail' AS image_kind, p.id AS image_id, p.thumbnail A
 
 $counts = ['all' => 0, 'articles' => 0, 'pests' => 0, 'diseases' => 0, 'unassigned' => 0];
 $countRows = q("SELECT section_type,COUNT(*) AS total FROM ($librarySql) AS library GROUP BY section_type")->fetchAll();
-foreach ($countRows as $countRow) $counts[$countRow['section_type']] = (int)$countRow['total'];
+foreach ($countRows as $countRow) {
+    $counts[$countRow['section_type']] = (int)$countRow['total'];
+}
 $counts['all'] = array_sum([$counts['articles'], $counts['pests'], $counts['diseases'], $counts['unassigned']]);
 
 $section = $filters[$filter]['section'];

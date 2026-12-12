@@ -3,24 +3,29 @@ require_once __DIR__ . '/../includes/functions_public.php';
 require_once __DIR__ . '/../includes/auth.php';
 $postSlug = is_string($_GET['slug'] ?? null) ? $_GET['slug'] : '';
 $post = get_post_by_slug($postSlug);
-if (!$post) { http_response_code(404); $page_title = 'Không tìm thấy'; require __DIR__ . '/../includes/header.php';
-  echo '<div class="alert alert-warning">Bài viết không tồn tại hoặc chưa được đăng. <a href="' . e(url('public/posts.php')) . '">Về danh sách bài viết</a></div>';
-  require __DIR__ . '/../includes/footer.php'; exit; }
+if (!$post) {
+    http_response_code(404);
+    $page_title = 'Không tìm thấy';
+    require __DIR__ . '/../includes/header.php';
+    echo '<div class="alert alert-warning">Bài viết không tồn tại hoặc chưa được đăng. <a href="' . e(url('public/posts.php')) . '">Về danh sách bài viết</a></div>';
+    require __DIR__ . '/../includes/footer.php';
+    exit;
+}
 $user = current_user();
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'comment') {
-  csrf_verify();
-  if (!$user) {
-    flash('info', 'Đăng nhập hoặc tạo tài khoản người trồng để bình luận.');
-    redirect('public/account.php?return=post&slug=' . rawurlencode($post['slug']));
-  }
-  $commentBody = is_string($_POST['comment_body'] ?? null) ? trim($_POST['comment_body']) : '';
-  if ($commentBody === '' || mb_strlen($commentBody, 'UTF-8') > 2000) {
-    flash('error', 'Bình luận cần có từ 1 đến 2.000 ký tự.');
-  } else {
-    q("INSERT INTO post_comments (post_id,user_id,body,status) VALUES (?,?,?,'approved')", [(int)$post['id'], (int)$user['id'], $commentBody]);
-    flash('success', 'Đã gửi bình luận. Bình luận đã được đăng.');
-  }
-  redirect('public/post.php?slug=' . rawurlencode($post['slug']) . '#comments');
+    csrf_verify();
+    if (!$user) {
+        flash('info', 'Đăng nhập hoặc tạo tài khoản người trồng để bình luận.');
+        redirect('public/account.php?return=post&slug=' . rawurlencode($post['slug']));
+    }
+    $commentBody = is_string($_POST['comment_body'] ?? null) ? trim($_POST['comment_body']) : '';
+    if ($commentBody === '' || mb_strlen($commentBody, 'UTF-8') > 2000) {
+        flash('error', 'Bình luận cần có từ 1 đến 2.000 ký tự.');
+    } else {
+        q("INSERT INTO post_comments (post_id,user_id,body,status) VALUES (?,?,?,'approved')", [(int)$post['id'], (int)$user['id'], $commentBody]);
+        flash('success', 'Đã gửi bình luận. Bình luận đã được đăng.');
+    }
+    redirect('public/post.php?slug=' . rawurlencode($post['slug']) . '#comments');
 }
 count_view($post['id']);
 $images = get_post_images($post['id']);
@@ -31,7 +36,8 @@ $comments = q("SELECT pc.id,u.full_name,pc.body,pc.created_at
                WHERE pc.post_id=? AND pc.status='approved'
                ORDER BY pc.created_at ASC,pc.id ASC", [(int)$post['id']])->fetchAll();
 $approvedCommentCount = (int)q("SELECT COUNT(*) FROM post_comments WHERE post_id=? AND status='approved'", [(int)$post['id']])->fetchColumn();
-$page_title = $post['title']; $active = 'posts';
+$page_title = $post['title'];
+$active = 'posts';
 require __DIR__ . '/../includes/header.php';
 ?>
 <nav aria-label="breadcrumb"><ol class="breadcrumb small">

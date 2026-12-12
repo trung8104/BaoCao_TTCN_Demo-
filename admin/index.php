@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/admin_header.php';
-$page_title = 'Tổng quan'; $active = 'dash';
+$page_title = 'Tổng quan';
+$active = 'dash';
 $stats = [
   'Bài viết đã đăng' => q("SELECT COUNT(*) FROM posts WHERE status='published'")->fetchColumn(),
   'Bài nháp' => q("SELECT COUNT(*) FROM posts WHERE status='draft'")->fetchColumn(),
@@ -8,7 +9,6 @@ $stats = [
   'Triệu chứng' => q("SELECT COUNT(*) FROM symptoms")->fetchColumn(),
   'Ảnh' => q("SELECT COUNT(*) FROM images")->fetchColumn(),
   'Lượt xem bài viết' => q("SELECT COALESCE(SUM(views),0) FROM posts")->fetchColumn(),
-  'Đóng góp chờ duyệt' => q("SELECT COUNT(*) FROM garden_contributions WHERE status='pending'")->fetchColumn(),
 ];
 $top = q("SELECT id, title, views FROM posts WHERE status='published' ORDER BY views DESC, id DESC LIMIT 5")->fetchAll();
 $recent = q("SELECT id, title, status, updated_at FROM posts ORDER BY updated_at DESC LIMIT 5")->fetchAll();
@@ -23,7 +23,6 @@ $recent = q("SELECT id, title, status, updated_at FROM posts ORDER BY updated_at
 <div class="d-flex flex-wrap gap-2 mb-4">
   <a class="btn btn-danger" href="<?= url('admin/post_edit.php') ?>">+ Thêm bài viết</a>
   <a class="btn btn-outline-danger" href="<?= url('admin/pest_edit.php') ?>">+ Thêm sâu bệnh</a>
-  <?php if (is_admin()): ?><a class="btn btn-outline-success" href="<?= url('admin/contributions.php') ?>">Xem đóng góp chờ duyệt</a><?php endif; ?>
 </div>
 <div class="row g-4">
   <div class="col-lg-6"><div class="card"><div class="card-header fw-semibold">Bài viết xem nhiều</div>

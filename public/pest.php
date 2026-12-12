@@ -1,12 +1,18 @@
 <?php
 require_once __DIR__ . '/../includes/functions_public.php';
 $pest = get_pest_by_slug($_GET['slug'] ?? '');
-if (!$pest) { http_response_code(404); $page_title = 'Không tìm thấy'; require __DIR__ . '/../includes/header.php';
-  echo '<div class="alert alert-warning">Không tìm thấy thông tin. <a href="' . e(url('public/pests.php')) . '">Về trang tra cứu</a></div>';
-  require __DIR__ . '/../includes/footer.php'; exit; }
+if (!$pest) {
+    http_response_code(404);
+    $page_title = 'Không tìm thấy';
+    require __DIR__ . '/../includes/header.php';
+    echo '<div class="alert alert-warning">Không tìm thấy thông tin. <a href="' . e(url('public/pests.php')) . '">Về trang tra cứu</a></div>';
+    require __DIR__ . '/../includes/footer.php';
+    exit;
+}
 $symptoms = get_pest_symptoms($pest['id']);
 $images = get_pest_images($pest['id']);
-$page_title = $pest['name']; $active = 'pests';
+$page_title = $pest['name'];
+$active = 'pests';
 $sections = ['description' => 'Mô tả', 'cause' => 'Nguyên nhân', 'prevention' => 'Biện pháp phòng', 'treatment' => 'Biện pháp trừ'];
 require __DIR__ . '/../includes/header.php';
 ?>
@@ -26,7 +32,9 @@ require __DIR__ . '/../includes/header.php';
     <ul><?php foreach ($symptoms as $s): ?><li><?= e($s['name']) ?> <span class="text-muted small">(<?= e(body_part_label($s['body_part'])) ?>)</span></li><?php endforeach; ?></ul>
   <?php endif; ?>
   <div class="article-content">
-    <?php foreach ($sections as $k => $label): if (trim((string)$pest[$k]) === '') continue; ?>
+    <?php foreach ($sections as $k => $label): if (trim((string)$pest[$k]) === '') {
+        continue;
+    } ?>
       <h3><?= e($label) ?></h3><?= render_content($pest[$k]) ?>
     <?php endforeach; ?>
   </div>

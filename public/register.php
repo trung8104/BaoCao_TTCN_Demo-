@@ -10,11 +10,13 @@ $postedUsername = is_string($_POST['username'] ?? null) ? $_POST['username'] : '
 $postedFullName = is_string($_POST['full_name'] ?? null) ? $_POST['full_name'] : '';
 $postedEmail = is_string($_POST['email'] ?? null) ? $_POST['email'] : '';
 $returnTypeValue = $_POST['return'] ?? $_GET['return'] ?? '';
-$returnType = is_string($returnTypeValue) && in_array($returnTypeValue, ['post','community'], true) ? $returnTypeValue : '';
+$returnType = is_string($returnTypeValue) && in_array($returnTypeValue, ['post','community','community_new'], true) ? $returnTypeValue : '';
 $returnSlugValue = $_POST['return_slug'] ?? $_GET['slug'] ?? '';
 $returnSlug = is_string($returnSlugValue) ? $returnSlugValue : '';
 
-if ($user) redirect(account_after_login_target());
+if ($user) {
+    redirect(account_after_login_target());
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_verify();
@@ -38,11 +40,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $role = q("SELECT id FROM roles WHERE name = 'farmer'")->fetch();
         if (!$role) {
-            $error = 'Chưa cài dữ liệu mở rộng. Hãy import database_personalization_migration.sql trước.';
+            $error = 'Chưa khởi tạo cơ sở dữ liệu. Hãy import database.sql trước.';
         } else {
             try {
-                q('INSERT INTO users (role_id, username, password_hash, full_name, email) VALUES (?,?,?,?,?)',
-                    [(int)$role['id'], $username, password_hash($password, PASSWORD_DEFAULT), $fullName, $email ?: null]);
+                q(
+                    'INSERT INTO users (role_id, username, password_hash, full_name, email) VALUES (?,?,?,?,?)',
+                    [(int)$role['id'], $username, password_hash($password, PASSWORD_DEFAULT), $fullName, $email ?: null]
+                );
                 session_regenerate_id(true);
                 $_SESSION['farmer_user_id'] = (int)db()->lastInsertId();
                 $_SESSION['auth_context'] = 'farmer';
@@ -61,7 +65,7 @@ require __DIR__ . '/../includes/header.php';
 <section class="account-page">
   <span class="eyebrow">KHU VƯỜN CỦA BẠN</span>
   <h1>Tạo tài khoản người trồng</h1>
-  <p class="account-lead">Tạo tài khoản để lưu hồ sơ vườn, theo dõi lịch canh tác và trao đổi dưới các bài viết.</p>
+  <p class="account-lead">Tạo tài khoản để theo dõi lịch canh tác, ghi nhận tình trạng cây và trao đổi với cộng đồng.</p>
   <?php if ($error !== ''): ?><div class="alert alert-danger" role="alert"><?= e($error) ?></div><?php endif; ?>
   <div class="account-card account-register-card">
     <form method="post" autocomplete="on">

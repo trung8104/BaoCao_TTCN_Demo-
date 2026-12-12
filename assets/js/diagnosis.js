@@ -1,84 +1,216 @@
 (function () {
-  "use strict";
+    "use strict";
 
-  const form = document.getElementById("diagnosisForm");
-  if (!form) return;
+    const form = document.getElementById("diagnosisForm");
+    if (!form) return;
 
-  const steps = Array.from(form.querySelectorAll("[data-step]"));
-  const progressItems = Array.from(form.querySelectorAll("[data-progress-step]"));
-  const partCheckboxes = Array.from(form.querySelectorAll('input[name="parts[]"]'));
-  const symptomGroups = Array.from(form.querySelectorAll("[data-symptom-part]"));
-  let currentStep = Number(form.dataset.startStep) || 1;
+    const activePartInput = document.getElementById("activePlantPart");
+    const partInputs = Array.from(form.querySelectorAll("[data-part-input]"));
+    const partTargets = Array.from(form.querySelectorAll("[data-plant-part]"));
+    const partControls = Array.from(document.querySelectorAll("[data-part-control]"));
+    const symptomGroups = Array.from(form.querySelectorAll("[data-symptom-part]"));
+    const symptomPreview = document.getElementById("symptomImagePreview");
+    const selectedCount = form.querySelector("[data-selected-count]");
+    const activePartHint = document.getElementById("activePartHint");
+    const partLabels = { leaf: "Lá", stem: "Thân", flower: "Hoa", fruit: "Quả", root: "Rễ", whole_plant: "Toàn cây" };
 
-  function updateSymptomCount(group) {
-    const count = group.querySelectorAll('input[name="symptoms[]"]:checked').length;
-    const countLabel = group.querySelector("[data-symptom-count]");
-    if (countLabel) countLabel.textContent = String(count);
-  }
-
-  function showStep(number) {
-    currentStep = Math.max(1, Math.min(3, number));
-    steps.forEach(function (step) {
-      step.hidden = Number(step.dataset.step) !== currentStep;
-    });
-    progressItems.forEach(function (item) {
-      const active = Number(item.dataset.progressStep) === currentStep;
-      item.classList.toggle("is-active", active);
-      if (active) item.setAttribute("aria-current", "step");
-      else item.removeAttribute("aria-current");
-    });
-    if (currentStep === 2) updateSymptomGroups(false);
-  }
-
-  function updateSymptomGroups(clearUnselectedGroups) {
-    const selectedParts = new Set(partCheckboxes.filter(function (checkbox) {
-      return checkbox.checked;
-    }).map(function (checkbox) {
-      return checkbox.value;
-    }));
-
-    symptomGroups.forEach(function (group) {
-      const visible = selectedParts.has(group.dataset.symptomPart);
-      group.hidden = !visible;
-      if (!visible && clearUnselectedGroups) {
-        group.querySelectorAll('input[name="symptoms[]"]').forEach(function (checkbox) {
-          checkbox.checked = false;
+    function chosenSymptoms() {
+        const chosen = new Map();
+        form.querySelectorAll('input[name="symptoms[]"]:checked').forEach(function (checkbox) {
+            if (!chosen.has(checkbox.value)) chosen.set(checkbox.value, checkbox.dataset);
         });
-      }
-      updateSymptomCount(group);
-    });
-  }
-
-  form.addEventListener("click", function (event) {
-    const next = event.target.closest("[data-next]");
-    const back = event.target.closest("[data-back]");
-    if (next) {
-      if (currentStep === 1 && !form.querySelector('input[name="parts[]"]:checked')) {
-        window.alert("Hãy chọn ít nhất một bộ phận bị ảnh hưởng.");
-        return;
-      }
-      if (currentStep === 2 && !form.querySelector('[data-symptom-part]:not([hidden]) input[name="symptoms[]"]:checked')) {
-        window.alert("Hãy chọn ít nhất một dấu hiệu ở các bộ phận đã chọn.");
-        return;
-      }
-      showStep(currentStep + 1);
+        return chosen;
     }
-    if (back) showStep(currentStep - 1);
-  });
 
-  partCheckboxes.forEach(function (checkbox) {
-    checkbox.addEventListener("change", function () {
-      updateSymptomGroups(true);
+    function makeEmptyPreview() {
+        const empty = document.createElement("div");
+        empty.className = "symptom-image-empty";
+        const icon = document.createElement("span");
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = "⌕";
+        const title = document.createElement("h2");
+        title.textContent = "Hình minh họa triệu chứng";
+        const note = document.createElement("p");
+        note.textContent = "Ảnh sẽ xuất hiện tại đây khi bạn chọn dấu hiệu.";
+        empty.append(icon, title, note);
+        return empty;
+    }
+
+    function updateSymptomPreview() {
+        if (!symptomPreview) return;
+        const selected = chosenSymptoms();
+        if (selectedCount) selectedCount.textContent = selected.size + " triệu chứng đã chọn";
+        symptomGroups.forEach(function (group) {
+            const checkedCount = group.querySelectorAll('.diagnosis-symptom-group__options input[name="symptoms[]"]:checked').length;
+            const totalCount = group.querySelectorAll('.diagnosis-symptom-group__options input[name="symptoms[]"]').length;
+            const countLabel = group.querySelector("[data-part-symptom-count]");
+            if (countLabel) countLabel.textContent = checkedCount + " đã chọn · " + totalCount + " dấu hiệu";
+        });
+        symptomPreview.replaceChildren();
+        if (selected.size === 0) {
+            symptomPreview.append(makeEmptyPreview());
+            return;
+        }
+
+        const section = document.createElement("section");
+        section.className = "symptom-image-results";
+        section.setAttribute("aria-labelledby", "selected-symptoms-title");
+        const heading = document.createElement("div");
+        heading.className = "symptom-image-results__heading";
+        const headingText = document.createElement("div");
+        const eyebrow = document.createElement("span");
+        eyebrow.className = "eyebrow";
+        eyebrow.textContent = "HÌNH ẢNH ĐỐI CHIẾU";
+        const title = document.createElement("h2");
+        title.id = "selected-symptoms-title";
+        title.textContent = "Triệu chứng đã chọn";
+        headingText.append(eyebrow, title);
+        const count = document.createElement("span");
+        count.textContent = selected.size + " dấu hiệu";
+        heading.append(headingText, count);
+
+        const grid = document.createElement("div");
+        grid.className = "symptom-image-grid";
+        selected.forEach(function (data) {
+            const card = document.createElement("article");
+            card.className = "symptom-image-card";
+            const visual = document.createElement("div");
+            visual.className = "symptom-image-card__visual";
+            if (data.symptomImage) {
+                const image = document.createElement("img");
+                image.src = data.symptomImage;
+                image.alt = "Ảnh minh họa triệu chứng: " + data.symptomName;
+                image.loading = "lazy";
+                visual.append(image);
+            } else {
+                const placeholder = document.createElement("span");
+                placeholder.className = "symptom-image-card__placeholder";
+                placeholder.setAttribute("aria-hidden", "true");
+                placeholder.textContent = "🍃";
+                const missing = document.createElement("span");
+                missing.className = "symptom-image-card__missing";
+                missing.textContent = "Chưa có ảnh minh họa";
+                visual.append(placeholder, missing);
+            }
+            const body = document.createElement("div");
+            body.className = "symptom-image-card__body";
+            const name = document.createElement("h3");
+            name.textContent = data.symptomName;
+            body.append(name);
+            if (data.symptomPartLabel) {
+                const part = document.createElement("span");
+                part.textContent = data.symptomPartLabel;
+                body.append(part);
+            }
+            if (data.symptomDescription) {
+                const description = document.createElement("p");
+                description.textContent = data.symptomDescription;
+                body.append(description);
+            }
+            card.append(visual, body);
+            grid.append(card);
+        });
+        section.append(heading, grid);
+        symptomPreview.append(section);
+    }
+
+    // Đồng bộ các vùng chọn trên cây, nút bộ phận và nhóm triệu chứng đang hiển thị.
+    function renderSelectedParts(activePart) {
+        const selectedParts = new Set(partInputs.filter(function (input) { return input.checked; }).map(function (input) { return input.dataset.partInput; }));
+        if (activePartInput) activePartInput.value = activePart && selectedParts.has(activePart) ? activePart : (selectedParts.values().next().value || "");
+        if (activePartHint) {
+            const labels = Array.from(selectedParts).map(function (part) { return partLabels[part] || part; });
+            activePartHint.textContent = labels.length
+                ? "Chỉ hiển thị triệu chứng của bộ phận đã chọn."
+                : "Chọn một hoặc nhiều bộ phận để xem các dấu hiệu tương ứng.";
+        }
+        const prompt = form.querySelector(".diagnosis-part-prompt");
+        if (prompt) prompt.hidden = selectedParts.size > 0;
+        symptomGroups.forEach(function (group) {
+            group.hidden = !selectedParts.has(group.dataset.symptomPart);
+        });
+        partTargets.forEach(function (target) {
+            const selected = selectedParts.has(target.dataset.plantPart);
+            target.classList.toggle("is-active", Boolean(activePart) && target.dataset.plantPart === activePart);
+            target.classList.toggle("is-selected", selected);
+            target.setAttribute("aria-pressed", selected ? "true" : "false");
+        });
+        partControls.forEach(function (control) {
+            const selected = selectedParts.has(control.dataset.partControl);
+            control.classList.toggle("is-active", selected);
+            control.setAttribute("aria-pressed", selected ? "true" : "false");
+        });
+    }
+
+    // Giữ triệu chứng đã chọn nếu một bộ phận khác cũng đang sử dụng triệu chứng đó.
+    function clearSymptomsForPart(part) {
+        const group = symptomGroups.find(function (item) { return item.dataset.symptomPart === part; });
+        if (!group) return;
+        group.querySelectorAll('input[name="symptoms[]"]').forEach(function (symptom) {
+            if (!symptom.checked) return;
+            const sameSymptomInSelectedPart = symptomGroups.some(function (otherGroup) {
+                if (otherGroup.dataset.symptomPart === part || !partInputs.some(function (input) {
+                    return input.checked && input.dataset.partInput === otherGroup.dataset.symptomPart;
+                })) return false;
+                return Boolean(otherGroup.querySelector('input[name="symptoms[]"][value="' + symptom.value + '"]'));
+            });
+            if (!sameSymptomInSelectedPart) {
+                form.querySelectorAll('input[name="symptoms[]"][value="' + symptom.value + '"]').forEach(function (duplicate) {
+                    duplicate.checked = false;
+                });
+            }
+        });
+    }
+
+    // Bật hoặc tắt một bộ phận khi người dùng chọn trên hình cây hoặc bằng nút.
+    function togglePart(part) {
+        const checkbox = partInputs.find(function (input) { return input.dataset.partInput === part; });
+        if (!checkbox) return;
+        checkbox.checked = !checkbox.checked;
+        if (!checkbox.checked) clearSymptomsForPart(part);
+        renderSelectedParts(part);
+        updateSymptomPreview();
+    }
+
+    function handlePartActivation(event) {
+        const target = event.target.closest("[data-plant-part], [data-part-control]");
+        if (!target) return;
+        event.preventDefault();
+        togglePart(target.dataset.plantPart || target.dataset.partControl);
+    }
+
+    partTargets.forEach(function (target) {
+        target.addEventListener("click", handlePartActivation);
+        target.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") handlePartActivation(event);
+        });
     });
-  });
-
-  form.querySelectorAll('input[name="symptoms[]"]').forEach(function (checkbox) {
-    checkbox.addEventListener("change", function () {
-      const group = checkbox.closest("[data-symptom-part]");
-      if (group) updateSymptomCount(group);
+    partControls.forEach(function (control) {
+        control.addEventListener("click", handlePartActivation);
     });
-  });
+    partInputs.forEach(function (input) {
+        input.addEventListener("change", function () {
+            if (!input.checked) clearSymptomsForPart(input.dataset.partInput);
+            renderSelectedParts(input.dataset.partInput);
+            updateSymptomPreview();
+        });
+    });
+    form.querySelectorAll('input[name="symptoms[]"]').forEach(function (checkbox) {
+        checkbox.addEventListener("change", function () {
+            form.querySelectorAll('input[name="symptoms[]"][value="' + checkbox.value + '"]').forEach(function (duplicate) {
+                duplicate.checked = checkbox.checked;
+            });
+            updateSymptomPreview();
+        });
+    });
+    form.addEventListener("submit", function (event) {
+        if (chosenSymptoms().size === 0) {
+            event.preventDefault();
+            window.alert("Hãy chọn ít nhất một triệu chứng trước khi tra cứu.");
+        }
+    });
 
-  updateSymptomGroups(false);
-  showStep(currentStep);
+    updateSymptomPreview();
+    const initialPart = activePartInput && activePartInput.value;
+    renderSelectedParts(initialPart);
 })();

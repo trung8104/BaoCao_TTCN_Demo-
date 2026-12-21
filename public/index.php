@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../includes/functions_public.php';
 require_once __DIR__ . '/../includes/auth.php';
 $page_title = 'Trang chủ';
+$page_description = 'Hướng dẫn chăm cây theo từng giai đoạn, nhận biết sâu bệnh qua dấu hiệu và chủ động lên lịch chăm sóc cho vườn của bạn.';
 $active = 'home';
 $homeUser = current_user();
 if ($homeUser) {
@@ -44,13 +45,13 @@ require __DIR__ . '/../includes/header.php';
     <h1>Trồng cà chua<br><span>tự tin hơn mỗi ngày.</span></h1>
     <p>Hướng dẫn chăm cây theo từng giai đoạn, nhận biết sâu bệnh qua dấu hiệu và chủ động lên lịch chăm sóc cho vườn của bạn.</p>
     <div class="hero-actions">
-      <a class="btn-forest" href="<?= url('public/pests.php')
-?>">Tra cứu sâu bệnh</a>
-      <a class="hero-secondary-link" href="#growth-stages">Xem các giai đoạn <span aria-hidden="true">↓</span></a>
+      <a class="btn-forest" href="#growth-stages">Bắt đầu trồng</a>
+      <a class="hero-secondary-link" href="<?= url('public/pests.php')
+?>">Tra cứu sâu bệnh <span aria-hidden="true">→</span></a>
     </div>
     <form action="<?= url('public/search.php')
 ?>" method="get" class="hero-search">
-      <span aria-hidden="true">⌕</span>
+      <span aria-hidden="true"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
       <input type="search" name="q" aria-label="Tìm kiếm kiến thức" placeholder="Bạn muốn tìm hiểu điều gì? Ví dụ: lá vàng, tỉa cành…">
       <button type="submit">Tìm kiếm <span aria-hidden="true">→</span></button>
     </form>
@@ -73,17 +74,17 @@ require __DIR__ . '/../includes/header.php';
 <section class="feature-grid mb-5" aria-label="Chức năng chính">
   <a class="feature-card feature-guide" href="<?= url('public/posts.php')
 ?>">
-    <span class="feature-icon">✳</span><span class="feature-index">01 / CẨM NANG</span>
+    <span class="feature-icon"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14"/></svg></span><span class="feature-index">01 / CẨM NANG</span>
     <h2>Hướng dẫn canh tác</h2><p>Gieo ươm, tưới nước, dinh dưỡng, tỉa cành và thu hoạch.</p><span class="feature-link">Khám phá bài viết</span>
   </a>
   <a class="feature-card feature-diagnose" href="<?= url('public/pests.php')
 ?>">
-    <span class="feature-icon">⌕</span><span class="feature-index">02 / CHẨN ĐOÁN</span>
+    <span class="feature-icon"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span class="feature-index">02 / CHẨN ĐOÁN</span>
     <h2>Tra cứu sâu bệnh</h2><p>Đối chiếu dấu hiệu trên lá, thân, hoa, quả và rễ.</p><span class="feature-link">Tìm theo triệu chứng</span>
   </a>
   <a class="feature-card feature-calendar" href="<?= url('public/calendar.php')
 ?>">
-    <span class="feature-icon">▦</span><span class="feature-index">03 / THEO DÕI</span>
+    <span class="feature-icon"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="feature-index">03 / THEO DÕI</span>
     <h2>Khu vườn của bạn</h2><p>Đăng nhập để lưu vụ, theo dõi sâu bệnh và xem gợi ý theo giống cùng lịch sử khu vườn.</p><span class="feature-link">Mở lịch cá nhân</span>
   </a>
 </section>
@@ -108,7 +109,7 @@ require __DIR__ . '/../includes/header.php';
       <?php endif;
 ?>
     </div>
-    <a class="text-link" href="<?= url($homeUser ? 'public/calendar.php' : 'public/account.php?return=calendar')
+    <a class="text-link" href="<?= url('public/calendar.php')
 ?>">
       Xem lịch chăm sóc <b>→</b>
     </a>
@@ -124,7 +125,8 @@ if ($homeCurrentStageIndex !== null) {
 ?>
       <?php if (!$homeUser) :
 ?>
-        <div class="stage-step">
+        <a class="stage-step" href="<?= url('public/posts.php?stage=' . (int) $stage['id'])
+?>">
           <span class="stage-number"><?= str_pad((string)($i + 1),
     2,
     '0',
@@ -135,7 +137,7 @@ if ($homeCurrentStageIndex !== null) {
 ?></span>
           <span class="stage-count"><?= (int) $stage['post_count']
 ?> bài hướng dẫn</span>
-        </div>
+        </a>
       <?php elseif ($homeCurrentPlan) :
 ?>
         <a
@@ -211,7 +213,7 @@ if ($homeCurrentStageIndex !== null) {
   </div>
 </section>
 
-<section class="mb-5">
+<section class="topic-section mb-5">
   <div class="section-heading"><div><span class="eyebrow">KIẾN THỨC ĐỂ BẮT ĐẦU</span><h2>Khám phá theo chủ đề</h2></div><a class="text-link" href="<?= url('public/posts.php')
 ?>">Tất cả bài viết <b>→</b></a></div>
   <div class="topic-grid">

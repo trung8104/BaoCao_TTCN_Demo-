@@ -16,7 +16,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đăng nhập quản trị</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-<link rel="stylesheet" href="<?= url('assets/css/style.css') ?>"></head>
+<?php $cssArea = 'admin'; require __DIR__ . '/../includes/css_links.php'; ?>
+</head>
 <body class="admin-body admin-login-page d-flex align-items-center">
 <div class="container admin-login-shell">
   <div class="card admin-login-card"><div class="card-body p-4 p-sm-5">

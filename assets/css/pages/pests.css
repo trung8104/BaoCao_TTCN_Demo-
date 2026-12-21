@@ -1,0 +1,928 @@
+/* ====================================================================
+   TRA CỨU SÂU BỆNH + CHẨN ĐOÁN | Dùng cho: public/pests.php, assets/js/diagnosis.js
+   A. Thẻ sâu bệnh, nút, số kết quả
+   B. Sơ đồ cây, chọn bộ phận: bản mở rộng, bị khối C ghi đè
+   C. Trang chẩn đoán – bản đang dùng
+   D. Màn hình ≤ 575px (luôn để ở cuối file)
+   Giữ nguyên thứ tự các khối: khối sau ghi đè khối trước.
+   ==================================================================== */
+
+/* ==========================================
+   A. TRANG TRA CỨU SÂU BỆNH | Dùng cho: public/pests.php
+   ========================================== */
+/* Đường kẻ phía trên mỗi nhóm triệu chứng – hiện chỉ trang chủ dùng (public/index.php) */
+.symptom-group {
+  border-top: 1px solid #c9cfc3;                        /* đường kẻ ngăn giữa các nhóm */
+}
+
+/* ---- Nút "Tra cứu" ---- */
+.filter-btn {
+  display: block;
+  padding: .6rem 1rem;
+  border: 1.5px solid var(--forest);
+  border-radius: .4rem;
+  color: #fff;
+  background: var(--forest);
+  font-size: .9rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.filter-btn:hover {
+  border-color: var(--forest-2);
+  color: #fff;
+  background: var(--forest-2);
+}
+
+/* ---- Cột kết quả ---- */
+.pest-results__count {
+  margin: 0 0 1.25rem;
+  color: var(--ink);
+  font-size: .95rem;
+}
+.pest-empty {
+  padding: 2rem 1.25rem;
+  border: 1px dashed #c9cfc3;
+  border-radius: .5rem;
+  color: #5b685f;
+  background: var(--paper);
+  text-align: center;
+}
+
+/* Lưới thẻ: 3 cột (4 cột trên màn hình rất rộng, 2 cột máy tính bảng, 1 cột điện thoại) */
+.pest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* ---- Thẻ sâu bệnh ---- */
+.pest-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  color: var(--ink);
+  background: #fff;
+  text-decoration: none;
+  transition: box-shadow .15s, transform .15s;
+}
+.pest-card:hover {
+  color: var(--ink);
+  box-shadow: 0 8px 22px rgba(25, 58, 42, .12);
+  transform: translateY(-2px);
+}
+.pest-card:focus-visible {
+  outline: 3px solid var(--moss);
+  outline-offset: 2px;
+}
+.pest-card__cover {                                     /* khung ảnh bìa, luôn tỉ lệ 16:10 */
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--panel);
+}
+.pest-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                                    /* ảnh lấp đầy khung, tự cắt phần thừa */
+}
+.pest-card__placeholder {                               /* hiện khi chưa có ảnh */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 3rem;
+  background: linear-gradient(135deg, var(--panel), #e1e9d8);
+}
+.pest-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .5rem;
+  padding: 1rem 1.1rem 1.2rem;
+}
+.pest-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.pest-card__tag {                                       /* màu nền: lớp badge-pest / badge-disease (mục 5 trong style.css) */
+  padding: .2rem .55rem;
+  border-radius: .35rem;
+  font-size: .72rem;
+  line-height: 1.4;
+}
+.pest-card__tag--match {                                /* nhãn "Khớp 2/3" */
+  color: #fff;
+  background: var(--forest);
+}
+.pest-card__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.pest-card__desc {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: #5b685f;
+  font-size: .88rem;
+  line-height: 1.55;
+  -webkit-line-clamp: 3;                                /* cắt mô tả sau 3 dòng */
+  -webkit-box-orient: vertical;
+}
+
+/* Màn hình rất rộng: lưới thẻ 4 cột */
+@media (min-width: 1700px) {
+  .pest-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Máy tính bảng và điện thoại: cột lọc nằm trên đầu trang, không dính nữa */
+@media (max-width: 991.98px) {
+  .pest-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Điện thoại: lưới thẻ 1 cột */
+@media (max-width: 575.98px) {
+  .pest-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   B. CHẨN ĐOÁN – SƠ ĐỒ CÂY, CHỌN BỘ PHẬN (bản mở rộng) | Dùng cho: public/pests.php (bị khối C ghi đè)
+   ⚠ Mọi quy tắc ở đây đều được viết lại trong khối C (nằm sau nên khối C thắng). Sửa ở khối C, không sửa ở đây.
+   ========================================== */
+/* Khung trang, tiêu đề và form chọn */
+.diagnosis-picker {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: clamp(1.2rem, 2.4vw, 2.25rem);
+}
+
+.diagnosis-picker__heading {
+    max-width: 55rem;
+    margin: 0 auto 1.15rem;
+    text-align: center;
+}
+
+.diagnosis-picker__heading h1 {
+    margin: .35rem 0;
+    color: var(--ink);
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    font-weight: 780;
+    letter-spacing: -.035em;
+}
+
+.diagnosis-picker__heading p {
+    margin: 0;
+    color: #6c786e;
+}
+
+.diagnosis-picker-form {
+    position: relative;
+}
+
+.diagnosis-part-inputs {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Bố cục 2 cột: sơ đồ cây | lựa chọn triệu chứng */
+.diagnosis-workspace {
+    display: grid;
+    grid-template-columns: minmax(320px, .8fr) minmax(0, 1.2fr);
+    gap: 1rem;
+    align-items: start;
+}
+
+.diagnosis-plant-panel,
+.diagnosis-choice-panel {
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid #e0e7de;
+    border-radius: .9rem;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(36, 77, 57, .055);
+}
+
+.diagnosis-section-heading {
+    margin-bottom: .75rem;
+}
+
+.diagnosis-section-heading h2 {
+    margin: .25rem 0;
+    color: #244d39;
+    font-size: 1.15rem;
+    font-weight: 750;
+}
+
+.diagnosis-section-heading p {
+    margin: 0;
+    color: #768279;
+    font-size: .82rem;
+}
+
+/* Sơ đồ cây cà chua: ảnh + các vùng bấm SVG theo bộ phận */
+.tomato-plant-map {
+    position: relative;
+    width: min(100%, 380px);
+    margin: .25rem auto 0;
+    overflow: hidden;
+    border-radius: .75rem;
+    background: #f8f8f4;
+}
+
+.tomato-plant {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.tomato-plant-hotspots {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.tomato-plant-hotspots .plant-part {
+    cursor: pointer;
+    outline: none;
+}
+
+.tomato-plant-hotspots .plant-hit-area {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: all;
+    transition: fill .16s ease, stroke .16s ease, stroke-width .16s ease;
+}
+
+.tomato-plant-hotspots .plant-part--stem .plant-hit-area {
+    fill: none;
+    stroke-width: 48;
+}
+
+.tomato-plant-hotspots .plant-part--root .plant-hit-area {
+    fill: none;
+    stroke-width: 46;
+}
+
+/* ==========================================
+   C. TRANG CHẨN ĐOÁN SÂU BỆNH – bản đang dùng | Dùng cho: public/pests.php, assets/js/diagnosis.js
+   ========================================== */
+/* Khung trang, tiêu đề và form chọn */
+.diagnosis-picker {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: clamp(1.2rem, 2.4vw, 2.25rem);
+}
+
+.diagnosis-picker__heading {
+    max-width: 55rem;
+    margin: 0 auto 1.15rem;
+    text-align: center;
+}
+
+.diagnosis-picker__heading h1 {
+    margin: .35rem 0;
+    color: var(--ink);
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    font-weight: 780;
+    letter-spacing: -.035em;
+}
+
+.diagnosis-picker__heading p {
+    margin: 0;
+    color: #6c786e;
+}
+
+.diagnosis-picker-form {
+    position: relative;
+}
+
+.diagnosis-part-inputs {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Bố cục 2 cột: sơ đồ cây | lựa chọn triệu chứng */
+.diagnosis-workspace {
+    display: grid;
+    grid-template-columns: minmax(320px, .8fr) minmax(0, 1.2fr);
+    gap: 1rem;
+    align-items: start;
+}
+
+.diagnosis-plant-panel,
+.diagnosis-choice-panel {
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid #e0e7de;
+    border-radius: .9rem;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(36, 77, 57, .055);
+}
+
+.diagnosis-section-heading {
+    margin-bottom: .75rem;
+}
+
+.diagnosis-section-heading h2 {
+    margin: .25rem 0;
+    color: #244d39;
+    font-size: 1.15rem;
+    font-weight: 750;
+}
+
+.diagnosis-section-heading p {
+    margin: 0;
+    color: #768279;
+    font-size: .82rem;
+}
+
+/* Sơ đồ cây cà chua: ảnh + các vùng bấm SVG theo bộ phận */
+/* Vùng chọn được căn theo ảnh gốc 864 × 1152. */
+.tomato-plant-map {
+    position: relative;
+    width: min(100%, 380px);
+    margin: .25rem auto 0;
+    overflow: hidden;
+    border-radius: .75rem;
+    background: #f8f8f4;
+    padding: 0;
+}
+
+.tomato-plant {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.tomato-plant-hotspots {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.tomato-plant-hotspots .plant-part {
+    cursor: pointer;
+    outline: none;
+}
+
+/* Độ rộng stroke ở đây chỉ để dễ nhấn, không được tô khi chọn. */
+.tomato-plant-hotspots .plant-hit-area {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: all;
+}
+
+.tomato-plant-hotspots .plant-part--stem .plant-hit-area {
+    stroke-width: 12;
+}
+
+.tomato-plant-hotspots .plant-part--root .plant-hit-area {
+    stroke-width: 18;
+}
+
+.tomato-plant-hotspots .plant-part--flower .plant-hit-area {
+    stroke-width: 10;
+}
+
+.tomato-plant-hotspots .plant-part--fruit .plant-hit-area {
+    stroke-width: 8;
+}
+
+/* Tô sáng đúng đường bao ảnh, độc lập với vùng nhấn. */
+.tomato-plant-hotspots .plant-highlight {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+    transition: fill .16s ease, stroke .16s ease;
+}
+
+.tomato-plant-hotspots .plant-part:focus-visible .plant-highlight,
+.tomato-plant-hotspots .plant-part.is-selected .plant-highlight {
+    fill: rgba(255, 190, 55, .32);
+    stroke: rgba(177, 112, 14, .92);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tomato-plant-hotspots .plant-part:hover .plant-highlight {
+        fill: rgba(255, 190, 55, .22);
+        stroke: rgba(177, 112, 14, .78);
+    }
+}
+
+/* Thêm class is-debug vào thẻ SVG để xem các vùng đã vẽ. */
+.tomato-plant-hotspots.is-debug .plant-part--leaf .plant-highlight {
+    fill: rgba(0, 130, 255, .4);
+    stroke: #0082ff;
+}
+
+.tomato-plant-hotspots.is-debug .plant-part--stem .plant-highlight {
+    fill: rgba(0, 210, 160, .4);
+    stroke: #00a87f;
+}
+
+.tomato-plant-hotspots.is-debug .plant-part--flower .plant-highlight {
+    fill: rgba(255, 220, 0, .4);
+    stroke: #c89b00;
+}
+
+.tomato-plant-hotspots.is-debug .plant-part--fruit .plant-highlight {
+    fill: rgba(255, 42, 50, .4);
+    stroke: #e92730;
+}
+
+.tomato-plant-hotspots.is-debug .plant-part--root .plant-highlight {
+    fill: rgba(194, 25, 255, .4);
+    stroke: #a921d8;
+}
+
+/* Các nút chọn bộ phận bên cạnh sơ đồ */
+.plant-part-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+    margin: .7rem auto 0;
+    max-width: 380px;
+}
+
+.plant-part-control {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .1rem;
+    min-height: 3.15rem;
+    padding: .48rem .65rem;
+    border: 1px solid #d5e1d2;
+    border-radius: .65rem;
+    color: #49604d;
+    background: #f7faf5;
+    font-size: .82rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.plant-part-control small {
+    color: #768279;
+    font-size: .7rem;
+    font-weight: 500;
+}
+
+.plant-part-control:hover,
+.plant-part-control.is-active {
+    border-color: #205a3b;
+    color: #fff;
+    background: #205a3b;
+    box-shadow: 0 3px 10px rgba(32, 90, 59, .24);
+}
+
+.plant-part-control:hover small,
+.plant-part-control.is-active small {
+    color: rgba(255, 255, 255, .8);
+}
+
+.plant-part-control.is-active::before {
+    content: "✓";
+    position: absolute;
+    top: .55rem;
+    right: .65rem;
+    font-weight: 800;
+}
+
+.plant-part-control:focus-visible {
+    outline: 3px solid #b3ca95;
+    outline-offset: 2px;
+}
+
+/* Lời nhắc chọn bộ phận + các nhóm triệu chứng đóng/mở */
+.diagnosis-part-prompt {
+    display: grid;
+    place-items: center;
+    min-height: 6rem;
+    margin: .5rem 0 .9rem;
+    padding: .8rem 1rem;
+    border: 1px dashed #d7e2d2;
+    border-radius: .65rem;
+    color: #768279;
+    background: #fbfcf9;
+    text-align: center;
+}
+
+.diagnosis-part-prompt p {
+    margin: 0;
+    font-size: .85rem;
+}
+
+.diagnosis-symptom-groups {
+    display: grid;
+    gap: .7rem;
+}
+
+.diagnosis-symptom-group {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #e1e9dd;
+    border-radius: .65rem;
+    background: #fbfcfa;
+}
+
+.diagnosis-symptom-group[hidden] {
+    display: none !important;
+}
+
+.diagnosis-symptom-group>summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .75rem .85rem;
+    color: #345b40;
+    font-size: .88rem;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+}
+
+.diagnosis-symptom-group>summary::-webkit-details-marker {
+    display: none;
+}
+
+.diagnosis-symptom-group>summary::after {
+    content: "⌄";
+    color: #66826a;
+    font-size: 1rem;
+    transition: transform .16s ease;
+}
+
+.diagnosis-symptom-group[open]>summary::after {
+    transform: rotate(180deg);
+}
+
+.diagnosis-symptom-group>summary small {
+    margin-left: auto;
+    color: #78847b;
+    font-size: .72rem;
+    font-weight: 500;
+}
+
+.diagnosis-symptom-group__options {
+    display: grid;
+    gap: .4rem;
+    max-height: 17rem;
+    overflow-y: auto;
+    padding: .2rem .75rem .75rem;
+}
+
+.diagnosis-no-symptoms {
+    margin: .2rem 0;
+    color: #78847b;
+    font-size: .82rem;
+}
+
+.diagnosis-symptom-option {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    padding: .5rem .55rem;
+    border-radius: .45rem;
+    color: #46564a;
+    background: #fff;
+    font-size: .84rem;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.diagnosis-symptom-option:hover {
+    color: #205a3b;
+    background: #eff5eb;
+}
+
+.diagnosis-symptom-option input {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    margin: .1rem 0 0;
+    accent-color: #2d704b;
+}
+
+/* Thanh nút gửi ở cuối form */
+.diagnosis-submit-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-top: 1rem;
+    padding-top: .85rem;
+    border-top: 1px solid #e5ebe2;
+}
+
+.diagnosis-submit-bar>span {
+    color: #768279;
+    font-size: .78rem;
+}
+
+.diagnosis-submit-bar .filter-btn {
+    min-width: 9rem;
+}
+
+/* Xem trước ảnh của các triệu chứng đã tick (do diagnosis.js dựng lại mỗi lần chọn) */
+.symptom-image-results {
+    margin: 1rem 0 0;
+}
+
+.symptom-image-results__heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: .8rem;
+    margin: 0 0 .9rem;
+}
+
+.symptom-image-results__heading h2 {
+    margin: .25rem 0 0;
+    color: var(--ink);
+    font-size: 1.1rem;
+    font-weight: 750;
+}
+
+.symptom-image-results__heading>span {
+    color: #768279;
+    font-size: .78rem;
+}
+
+.symptom-image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: .65rem;
+}
+
+.symptom-image-card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+    background: #fff;
+}
+
+.symptom-image-card__visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: linear-gradient(135deg, #edf3e9, #dce8d6);
+}
+
+.symptom-image-card__visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.symptom-image-card__placeholder {
+    color: #668b5f;
+    font-size: 3.2rem;
+}
+
+.symptom-image-card__missing {
+    position: absolute;
+    right: .4rem;
+    bottom: .4rem;
+    padding: .2rem .35rem;
+    border-radius: .3rem;
+    color: #536453;
+    background: rgba(255, 255, 255, .92);
+    font-size: .64rem;
+}
+
+.symptom-image-card__body {
+    padding: .65rem .75rem;
+}
+
+.symptom-image-card__body h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: .83rem;
+    font-weight: 700;
+}
+
+.symptom-image-card__body>span {
+    display: inline-block;
+    margin-top: .25rem;
+    color: var(--forest);
+    font-size: .68rem;
+}
+
+.symptom-image-card__body p {
+    margin: .35rem 0 0;
+    color: #68766e;
+    font-size: .73rem;
+    line-height: 1.45;
+}
+
+.symptom-image-empty {
+    display: grid;
+    justify-items: center;
+    margin-top: 1rem;
+    padding: 1.5rem .8rem;
+    border: 1px dashed #cbd7c8;
+    border-radius: .7rem;
+    background: #fbfcf9;
+    text-align: center;
+}
+
+.symptom-image-empty>span {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: .5rem;
+    border-radius: 50%;
+    color: var(--forest);
+    background: #e7efe2;
+    font-size: 1.5rem;
+}
+
+.symptom-image-empty h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: .95rem;
+}
+
+.symptom-image-empty p {
+    margin: .35rem 0 0;
+    color: #748078;
+    font-size: .78rem;
+}
+
+/* Trang kết quả: nút quay lại, tiêu đề, triệu chứng đã chọn, lưới thẻ sâu bệnh */
+.diagnosis-results-page {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: clamp(1.2rem, 3vw, 3rem);
+}
+
+.diagnosis-back-link {
+    display: inline-block;
+    margin-bottom: 1rem;
+    color: var(--forest);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.diagnosis-results-heading {
+    max-width: 55rem;
+    margin: 0 auto 1.25rem;
+    text-align: center;
+}
+
+.diagnosis-results-heading h1 {
+    margin: .3rem 0;
+    color: var(--ink);
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 780;
+}
+
+.diagnosis-results-heading p {
+    margin: 0;
+    color: #6c786e;
+}
+
+.diagnosis-result-symptoms {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .45rem;
+    margin: 0 auto 1.2rem;
+}
+
+.diagnosis-result-symptoms span {
+    padding: .35rem .65rem;
+    border-radius: 99px;
+    color: #315d3d;
+    background: #eaf2e6;
+    font-size: .76rem;
+}
+
+.diagnosis-results-page .pest-results__count {
+    margin: 0 0 1rem;
+}
+
+.diagnosis-results-page .pest-grid {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+/* Máy tính bảng: sơ đồ cây và nút chọn bộ phận nằm cạnh nhau, phần chọn triệu chứng xuống dưới */
+@media (max-width: 991.98px) {
+    .diagnosis-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .diagnosis-plant-panel {
+        display: grid;
+        grid-template-columns: minmax(210px, .8fr) minmax(0, 1fr);
+        column-gap: 1rem;
+        align-items: center;
+    }
+
+    .diagnosis-plant-panel>.diagnosis-section-heading {
+        grid-column: 1 / -1;
+    }
+
+    .diagnosis-plant-panel .tomato-plant-map {
+        grid-column: 1;
+        grid-row: 2;
+        width: min(100%, 300px);
+    }
+
+    .diagnosis-plant-panel .plant-part-controls {
+        grid-column: 2;
+        grid-row: 2;
+        width: 100%;
+        margin: 0;
+    }
+}
+
+/* ==========================================
+   D. MÀN HÌNH ≤ 575px | Dùng cho: public/pests.php
+   ========================================== */
+@media (max-width: 575.98px) {
+
+    /* Chẩn đoán sâu bệnh (pests.php) */
+    .diagnosis-picker,
+    .diagnosis-results-page {
+        padding: 1rem;
+    }
+
+    .diagnosis-plant-panel,
+    .diagnosis-choice-panel {
+        padding: .85rem;
+    }
+
+    .diagnosis-plant-panel {
+        display: block;
+    }
+
+    .diagnosis-plant-panel .tomato-plant-map {
+        width: min(100%, 300px);
+    }
+
+    .diagnosis-plant-panel .plant-part-controls {
+        width: 100%;
+        margin: .7rem auto 0;
+    }
+
+    .plant-part-control {
+        min-height: 3rem;
+        padding: .35rem .55rem;
+        font-size: .72rem;
+    }
+
+    .diagnosis-submit-bar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .diagnosis-submit-bar .filter-btn {
+        width: 100%;
+    }
+
+    .diagnosis-results-page .pest-grid {
+        grid-template-columns: 1fr;
+    }
+}

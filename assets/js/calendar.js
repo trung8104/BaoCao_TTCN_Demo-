@@ -7,7 +7,7 @@
    1. Dữ liệu các mốc chăm sóc      4. Trạng thái và giao diện (render...)
    2. Hàm hỗ trợ (ngày, tạo thẻ)    5. Xử lý thao tác của người dùng
    3. Lưu trữ (localStorage)         6. Khởi động
- CSS của trang: mục "9. TRANG LỊCH CANH TÁC" trong assets/css/style.css
+ CSS của trang: assets/css/pages/calendar.css
 */
 
 // Đồng bộ ô nhập ngày với nút mở lịch trên trang lịch canh tác.

@@ -1,35 +1,30 @@
 /* ====================================================================
-   TOMATO GUIDE – style.css
-   File này được nạp SAU Bootstrap nên quy tắc ở đây ghi đè được Bootstrap.
-   Mỗi phần tử một khối. Muốn tìm mục nào, hãy tìm số của mục đó (ví dụ "6.").
-   Cách đặt tên class: khối__phần-tử, ví dụ site-header__brand = logo nằm trong site-header.
-   is-active / is-open là trạng thái (đang chọn / đang mở).
-   Mỗi mục có dòng "Dùng cho:" ghi các file PHP/JS dùng mục đó. ⚠ = không trang nào dùng, hoặc bị trùng.
+   TOMATO GUIDE – style.css: CHỈ chứa phần DÙNG CHUNG cho nhiều trang
+   Nạp SAU Bootstrap nên ghi đè được Bootstrap; nạp TRƯỚC các file bên dưới nên các file đó ghi đè được file này.
+
+   SỬA Ở FILE NÀO? (CSS riêng của một trang: KHÔNG viết vào style.css)
+   pages/home.css       trang chủ
+   pages/pests.css      tra cứu sâu bệnh, chẩn đoán
+   pages/account.css    đăng nhập, đăng ký, hồ sơ
+   pages/calendar.css   lịch canh tác
+   pages/community.css  góc cộng đồng, hồ sơ cộng đồng
+   pages/article.css    bài viết, chi tiết sâu bệnh, bình luận
+   admin.css            khu quản trị (admin/*.php)
+   garden-plus.css      includes/garden_plus.php và các trang dùng class gp-*
+   Thêm file CSS mới: khai báo trong includes/css_links.php (thứ tự trong đó quyết định file nào ghi đè).
+
+   MỤC LỤC (tìm theo số, ví dụ "5.")
    1. BIẾN MÀU (đổi màu cả website tại đây)
    2. NỀN TẢNG (màu nền, màu chữ, liên kết)
    3. ĐẦU TRANG (thanh menu phía trên)
    4. CHÂN TRANG
    5. THÀNH PHẦN DÙNG CHUNG (nút, nhãn, thẻ bài viết, tiêu đề mục)
-   6. TRANG CHỦ (public/index.php) → đã chuyển sang pages/home.css
-   7. TRANG TRA CỨU SÂU BỆNH (public/pests.php) → đã chuyển sang pages/pests.css
-   8. TRANG BÀI VIẾT (public/post.php, public/pest.php) → đã chuyển sang pages/article.css
-   9. TRANG LỊCH CANH TÁC – giao diện cũ, phần lớn không còn dùng → đã chuyển sang pages/calendar.css
-   10. KHU QUẢN TRỊ (admin/*.php) → đã chuyển sang admin.css
-   11. HIỂN THỊ TRÊN ĐIỆN THOẠI (≤ 767px) – một số thành phần dùng chung
-   12. KHU VƯỜN CÁ NHÂN, TÀI KHOẢN, CHẨN ĐOÁN, DIỄN ĐÀN – chia nhỏ 12a–12n (giữ nguyên thứ tự: thứ tự quy tắc ảnh hưởng độ ưu tiên)
-       12a. Đầu trang: nút tài khoản + chuông thông báo (includes/header.php)
-       12b. Trang tài khoản (public/account.php, public/register.php) → đã chuyển sang pages/account.css
-       12c. Lịch canh tác – kế hoạch, dòng thời gian, theo dõi, lịch sử (public/calendar.php) → đã chuyển sang pages/calendar.css
-       12d. Bảng hỏi chẩn đoán kiểu cũ – KHÔNG DÙNG → đã chuyển sang pages/pests.css
-       12e. Chẩn đoán – sơ đồ cây, chọn bộ phận: bản mở rộng, bị 12g ghi đè → đã chuyển sang pages/pests.css
-       12f. Bản rút gọn của 12d – KHÔNG DÙNG → đã chuyển sang pages/pests.css
-       12g. Trang chẩn đoán sâu bệnh – bản đang dùng (public/pests.php, assets/js/diagnosis.js) → đã chuyển sang pages/pests.css
-       12h. Diễn đàn – quy tắc bổ sung (public/community*.php) → đã chuyển sang pages/community.css
-       12i. Bình luận bài viết – quy tắc bổ sung (public/post.php, public/community_thread.php) → đã chuyển sang pages/article.css
-       12k. Diễn đàn, hồ sơ, soạn bài – bộ quy tắc chính → đã chuyển sang pages/community.css
-       12l. Bình luận bài viết – bộ quy tắc chính → đã chuyển sang pages/article.css
-       12m. Màn hình ≤ 575px – chẩn đoán → đã chuyển sang pages/pests.css
-       12n. Lịch canh tác theo giai đoạn (public/calendar.php, includes/garden_phase_extra.php) → đã chuyển sang pages/calendar.css
+   6. THÀNH PHẦN DÙNG CHUNG TRÊN ĐIỆN THOẠI (≤ 767px)
+   7. ĐẦU TRANG: NÚT TÀI KHOẢN + CHUÔNG THÔNG BÁO
+
+   Cách đặt tên class: khối__phần-tử, ví dụ site-header__brand = logo nằm trong site-header.
+   is-active / is-open là trạng thái (đang chọn / đang mở).
+   Dòng "Dùng cho:" ghi các file PHP/JS dùng mục đó. ⚠ = không trang nào dùng, hoặc bị trùng.
    ==================================================================== */
 
 /* ==========================================
@@ -708,7 +703,7 @@ a {
 }
 
 /* ==========================================
-   11. HIỂN THỊ TRÊN ĐIỆN THOẠI (≤ 767px) – một số thành phần dùng chung | Dùng cho: public/index.php, public/calendar.php, public/search.php
+   6. THÀNH PHẦN DÙNG CHUNG TRÊN ĐIỆN THOẠI (≤ 767px) | Dùng cho: public/index.php, public/calendar.php, public/search.php
    ========================================== */
 @media (max-width: 767px) {
   /* Tiêu đề mục */
@@ -738,10 +733,7 @@ a {
 }
 
 /* ==========================================
-   12. KHU VƯỜN CÁ NHÂN, TÀI KHOẢN, CHẨN ĐOÁN, DIỄN ĐÀN (chia nhỏ 12a–12n) | Dùng cho: xem từng mục con bên dưới
-   ========================================== */
-/* ==========================================
-   12a. ĐẦU TRANG: NÚT TÀI KHOẢN + CHUÔNG THÔNG BÁO | Dùng cho: includes/header.php
+   7. ĐẦU TRANG: NÚT TÀI KHOẢN + CHUÔNG THÔNG BÁO | Dùng cho: includes/header.php
    ========================================== */
 /* Nút tài khoản ở đầu trang */
 .header-account-link {

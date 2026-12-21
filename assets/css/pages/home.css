@@ -310,6 +310,8 @@
 
 /* Dải giai đoạn sinh trưởng */
 .stage-section {
+  /* Bấm "Xem các giai đoạn": dừng ngay dưới đầu trang dính, không bị che */
+  scroll-margin-top: calc(var(--header-height) + 1rem);
   padding: 1.55rem;
   border: 1px solid var(--line);
   border-radius: .95rem;

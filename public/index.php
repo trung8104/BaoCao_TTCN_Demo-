@@ -108,7 +108,7 @@ require __DIR__ . '/../includes/header.php';
       <?php endif;
 ?>
     </div>
-    <a class="text-link" href="<?= url($homeUser ? 'public/calendar.php' : 'public/account.php?return=calendar')
+    <a class="text-link" href="<?= url('public/calendar.php')
 ?>">
       Xem lịch chăm sóc <b>→</b>
     </a>

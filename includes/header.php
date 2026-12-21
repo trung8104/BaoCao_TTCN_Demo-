@@ -4,6 +4,7 @@
 //
 // Biến mà mỗi trang có thể đặt TRƯỚC khi include file này:
 //   $page_title   chữ hiện trên tab trình duyệt (không bắt buộc)
+//   $page_description  mô tả ngắn cho công cụ tìm kiếm (không bắt buộc)
 //   $active       mục menu được tô sáng: 'home', 'posts', 'pests', 'calendar' hoặc 'community'
 //   $page_layout  'wide'  = nội dung rộng hết màn hình (hiện chỉ trang Tra cứu sâu bệnh dùng)
 //                 bỏ trống = nội dung nằm trong khung giữa như các trang khác
@@ -40,6 +41,10 @@ $menu = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= isset($page_title) ? e($page_title) . ' | ' : '' ?>Sổ tay canh tác cà chua</title>
+<?php if (!empty($page_description)): ?>
+    <meta name="description" content="<?= e($page_description) ?>">
+<?php endif; ?>
+    <link rel="icon" type="image/svg+xml" href="<?= url('assets/img/favicon.svg') ?>">
 
     <!-- Nạp Bootstrap TRƯỚC, CSS của nhóm SAU (danh sách ở includes/css_links.php): CSS nạp sau sẽ thắng, nên ghi đè được Bootstrap -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">

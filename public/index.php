@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../includes/functions_public.php';
 require_once __DIR__ . '/../includes/auth.php';
 $page_title = 'Trang chủ';
+$page_description = 'Hướng dẫn chăm cây theo từng giai đoạn, nhận biết sâu bệnh qua dấu hiệu và chủ động lên lịch chăm sóc cho vườn của bạn.';
 $active = 'home';
 $homeUser = current_user();
 if ($homeUser) {
@@ -44,9 +45,9 @@ require __DIR__ . '/../includes/header.php';
     <h1>Trồng cà chua<br><span>tự tin hơn mỗi ngày.</span></h1>
     <p>Hướng dẫn chăm cây theo từng giai đoạn, nhận biết sâu bệnh qua dấu hiệu và chủ động lên lịch chăm sóc cho vườn của bạn.</p>
     <div class="hero-actions">
-      <a class="btn-forest" href="<?= url('public/pests.php')
-?>">Tra cứu sâu bệnh</a>
-      <a class="hero-secondary-link" href="#growth-stages">Xem các giai đoạn <span aria-hidden="true">↓</span></a>
+      <a class="btn-forest" href="#growth-stages">Bắt đầu trồng</a>
+      <a class="hero-secondary-link" href="<?= url('public/pests.php')
+?>">Tra cứu sâu bệnh <span aria-hidden="true">→</span></a>
     </div>
     <form action="<?= url('public/search.php')
 ?>" method="get" class="hero-search">

@@ -107,8 +107,8 @@
   border: 0;
   border-radius: .5rem;
   padding: .72rem 1rem;
-  color: white;
-  background: var(--forest);
+  color: var(--forest);
+  background: #e6eedb;                /* nền nhạt, để "Bắt đầu trồng" là nút đặc duy nhất ở phần này */
   font-weight: 650;
 }
 .hero-search button span {
@@ -310,7 +310,7 @@
 
 /* Dải giai đoạn sinh trưởng */
 .stage-section {
-  /* Bấm "Xem các giai đoạn": dừng ngay dưới đầu trang dính, không bị che */
+  /* Bấm "Bắt đầu trồng": dừng ngay dưới đầu trang dính, không bị che */
   scroll-margin-top: calc(var(--header-height) + 1rem);
   padding: 1.55rem;
   border: 1px solid var(--line);
@@ -565,10 +565,12 @@
   transition: background-color var(--home-speed) ease, transform var(--home-speed) ease;
 }
 .hero-search button:hover {
-  background: var(--forest-2);
+  background: #d9e5c9;
 }
-.hero-actions .btn-forest:active,
 .hero-search button:active {
+  background: #cbdab7;
+}
+.hero-actions .btn-forest:active {
   background: #113c2c;                /* xanh đậm hơn lúc đang bấm, giống nút ở đầu trang */
 }
 .diagnose-intro .btn-forest:hover {
@@ -592,14 +594,12 @@
   .diagnose-intro .btn-forest:hover:not(:active) {
     transform: translateY(-1px);
   }
+  .hero-secondary-link:hover span,
   .hero-search button:hover span,
   .stage-section .text-link:hover b,
   .diagnose-intro .btn-forest:hover b,
   .topic-section .text-link:hover b {
     transform: translateX(3px);
-  }
-  .hero-secondary-link:hover span {
-    transform: translateY(3px);       /* mũi tên ↓ nên dịch xuống */
   }
 }
 /* Người dùng tắt hiệu ứng chuyển động: đổi màu ngay, không chuyển dần */

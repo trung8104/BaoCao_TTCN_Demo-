@@ -1,0 +1,255 @@
+/* ==========================================
+   TRANG TÀI KHOẢN | Dùng cho: public/account.php, public/register.php
+   ⚠ .account-grid không trang nào dùng. Khối .garden-intro ở giữa file này thuộc calendar.php.
+   ========================================== */
+/* Khung chung của các trang tài khoản: đăng nhập, đăng ký, hồ sơ */
+.account-page {
+    max-width: 960px;
+    margin: 1rem auto 2rem;
+}
+
+/* Thẻ đăng nhập (account.php) và thẻ đăng ký (register.php) */
+.account-login-card {
+    max-width: 520px;
+    margin: 1.5rem auto 0;
+}
+
+.account-register-card {
+    max-width: 640px;
+    margin: 1.5rem auto 0;
+}
+
+/* Dòng mời đăng ký / đăng nhập ở cuối thẻ */
+.account-register-prompt {
+    margin: 1rem 0 0;
+    padding-top: .9rem;
+    border-top: 1px solid #edf0ea;
+    color: #718078;
+    font-size: .85rem;
+    text-align: center;
+}
+
+.account-register-prompt a {
+    color: var(--forest);
+    font-weight: 750;
+    text-underline-offset: 2px;
+}
+
+/* Tiêu đề và đoạn mở đầu (dùng chung với .garden-intro của calendar.php) */
+.account-page>h1,
+.garden-intro h1 {
+    margin: .45rem 0 .5rem;
+    color: var(--ink);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 750;
+    letter-spacing: -.04em;
+}
+
+.account-lead,
+.garden-intro>p {
+    max-width: 760px;
+    color: #718078;
+}
+
+/* ⚠ .account-grid: không trang nào dùng (kiểm tra 21/12/2026) */
+.account-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+}
+
+/* Thẻ trắng chứa form */
+.account-card {
+    padding: 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: .9rem;
+    background: #fff;
+    box-shadow: 0 8px 25px rgba(39, 75, 48, .04);
+}
+
+.account-card h2 {
+    margin: 0 0 1rem;
+    font-size: 1.12rem;
+    font-weight: 750;
+}
+
+.account-card p {
+    color: #6d7b72;
+}
+
+.account-card .form-control {
+    min-height: 2.9rem;
+    border-color: #dce4da;
+}
+
+/* Trang hồ sơ: cột tóm tắt bên trái + cột chỉnh sửa bên phải */
+.account-profile-layout {
+    display: grid;
+    grid-template-columns: minmax(240px, .72fr) minmax(0, 1.5fr);
+    align-items: start;
+    gap: 1rem;
+    margin-top: 1.4rem;
+}
+
+.account-profile-summary {
+    display: grid;
+    justify-items: center;
+    padding: 1.6rem;
+    text-align: center;
+}
+
+/* Ảnh đại diện tròn; khi chưa có ảnh thì hiện chữ trên nền xanh. Bản nhỏ (--small) là ảnh xem trước trong form */
+.account-avatar {
+    display: grid;
+    place-items: center;
+    width: 8rem;
+    height: 8rem;
+    margin: 0 auto 1rem;
+    overflow: hidden;
+    border: 4px solid #e7efe2;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--forest);
+    font-size: 2.6rem;
+    font-weight: 750;
+}
+
+.account-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.account-avatar--small {
+    flex: none;
+    width: 5rem;
+    height: 5rem;
+    margin: 0;
+    border-width: 3px;
+    font-size: 1.7rem;
+}
+
+/* Tên, tên đăng nhập và lời giới thiệu trong cột tóm tắt */
+.account-profile-summary h2 {
+    margin: .45rem 0 .1rem;
+    color: var(--ink);
+    font-size: 1.35rem;
+}
+
+.account-profile-summary .account-profile-username {
+    margin: 0;
+    color: #7a887e;
+    font-size: .82rem;
+}
+
+.account-profile-summary .account-profile-bio {
+    width: 100%;
+    margin: 1rem 0;
+    color: #536257;
+    font-size: .88rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.account-profile-summary .account-profile-bio--empty {
+    color: #8c978e;
+    font-style: italic;
+}
+
+/* Các nút thao tác dưới phần tóm tắt */
+.account-profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .55rem;
+    margin-top: .4rem;
+}
+
+.account-profile-actions form {
+    margin: 0;
+}
+
+.account-profile-editor h2 {
+    margin-bottom: 1.15rem;
+}
+
+/* Form chỉnh sửa hồ sơ: chọn ảnh đại diện + các ô nhập chia 2 cột */
+.account-avatar-editor {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid #edf0ea;
+}
+
+.account-avatar-editor__field {
+    flex: 1;
+    min-width: 0;
+}
+
+.account-avatar-editor__field .form-label,
+.account-profile-form-grid .form-label {
+    margin-bottom: .35rem;
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+.account-avatar-editor__field small,
+.account-profile-form-grid small {
+    display: block;
+    margin-top: .3rem;
+    color: #7a867e;
+    font-size: .72rem;
+}
+
+.account-profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .9rem;
+}
+
+.account-profile-form-grid__wide {
+    grid-column: 1 / -1;
+}
+
+.account-profile-form-grid textarea.form-control {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+/* Nút lưu ở cuối form, căn phải */
+.account-profile-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+.account-avatar-remove {
+    margin-top: .75rem;
+}
+
+/* Điện thoại – luôn để ở cuối file */
+@media (max-width: 767.98px) {
+
+    /* Tài khoản (account.php): về 1 cột */
+    .account-grid,
+    .account-profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .account-profile-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .account-profile-form-grid__wide {
+        grid-column: auto;
+    }
+
+    .account-avatar-editor {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

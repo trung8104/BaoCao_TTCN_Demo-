@@ -1,0 +1,194 @@
+/* ==========================================
+   TRANG BÀI VIẾT | Dùng cho: public/post.php, public/pest.php
+   ========================================== */
+/* Nội dung & ảnh bài viết */
+.article-content h3 {
+  margin-top: 1.5rem;
+  color: var(--tomato-dark);
+  font-size: 1.3rem;
+}
+.article-content img,
+.gallery img {
+  max-width: 100%;
+  border-radius: .5rem;
+}
+.gallery img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+/* ==========================================
+   BÌNH LUẬN BÀI VIẾT – quy tắc bổ sung | Dùng cho: public/post.php, public/community_thread.php
+   Chỉ còn ảnh đại diện bình luận và liên kết tên người bình luận. Phần chính nằm ở khối bên dưới.
+   ========================================== */
+/* Khung bình luận dưới bài viết */
+/* Form gửi bình luận / lời mời đăng nhập để bình luận */
+/* Danh sách bình luận: ảnh đại diện, tên, thời gian, nội dung */
+.post-comment__avatar { display: grid; place-items: center; flex: 0 0 2.35rem; width: 2.35rem; height: 2.35rem; overflow: hidden; border-radius: 50%; color: #fff; background: #477c56; font-size: .9rem; font-weight: 750; text-decoration: none; }
+.post-comment__avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.post-comment__avatar:hover { color: #fff; box-shadow: 0 0 0 3px #dcebd8; }
+.post-comment__meta strong a { color: var(--ink); }
+
+/* ==========================================
+   BÌNH LUẬN BÀI VIẾT – BỘ QUY TẮC CHÍNH | Dùng cho: public/post.php, public/community_thread.php
+   Ảnh đại diện bình luận nằm ở khối phía trên.
+   ⚠ comment-pending-label, comment-rejected-label, is-pending: không trang nào dùng (kiểm tra 21/12/2026).
+   ========================================== */
+/* Khung bình luận dưới bài viết */
+.post-comments {
+    margin-top: 2rem;
+    padding: 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: .85rem;
+    background: #fff;
+}
+
+.post-comments__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.post-comments__heading h2 {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: .25rem 0 0;
+    font-size: 1.2rem;
+    font-weight: 750;
+}
+
+.post-comments__heading h2 span {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.6rem;
+    height: 1.6rem;
+    padding: 0 .35rem;
+    border-radius: 99px;
+    color: var(--forest);
+    background: #eef3e9;
+    font-size: .75rem;
+}
+
+/* Form gửi bình luận / lời mời đăng nhập */
+.post-comment-form,
+.post-comment-login {
+    padding: 1rem;
+    border-radius: .7rem;
+    background: #f7f9f5;
+}
+
+.post-comment-form .form-label {
+    font-size: .83rem;
+    font-weight: 700;
+}
+
+.post-comment-form .form-control {
+    border-color: #dce4da;
+}
+
+.post-comment-form__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+    margin-top: .7rem;
+}
+
+.post-comment-form__footer small {
+    color: #7a867e;
+    font-size: .74rem;
+}
+
+.post-comment-form .btn-forest,
+.post-comment-login .btn-forest {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    padding: .6rem .9rem;
+    border: 0;
+    border-radius: .5rem;
+    color: #fff;
+    background: var(--forest);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.post-comment-login p {
+    margin: 0 0 .6rem;
+    color: #66736a;
+    font-size: .85rem;
+}
+
+/* Danh sách bình luận */
+.post-comment-list {
+    margin-top: 1rem;
+}
+
+.post-comment {
+    padding: .9rem 0;
+    border-bottom: 1px solid #e9eee7;
+}
+
+.post-comment:last-child {
+    border-bottom: 0;
+}
+
+.post-comment.is-pending {
+    padding: .85rem;
+    border: 1px dashed #d7c58b;
+    border-radius: .65rem;
+    background: #fffaf0;
+}
+
+.post-comment__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem;
+    color: #768178;
+    font-size: .75rem;
+}
+
+.post-comment__meta strong {
+    color: var(--ink);
+    font-size: .82rem;
+}
+
+.post-comment__meta time {
+    margin-left: auto;
+}
+
+.post-comment>p {
+    margin: .45rem 0 0;
+    color: #526057;
+    font-size: .88rem;
+    line-height: 1.6;
+}
+
+/* ⚠ comment-pending-label, comment-rejected-label: không trang nào dùng (kiểm tra 21/12/2026) */
+.comment-pending-label {
+    padding: .16rem .45rem;
+    border-radius: 99px;
+    color: #805d0d;
+    background: #fff1d4;
+    font-size: .67rem;
+    font-weight: 700;
+}
+
+.comment-rejected-label {
+    color: #8d4a43;
+    background: #f8e9e5;
+}
+
+/* Điện thoại */
+@media (max-width: 767.98px) {
+    /* Bình luận bài viết (post.php) */
+    .post-comment-form__footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

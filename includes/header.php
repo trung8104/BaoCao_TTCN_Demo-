@@ -76,7 +76,8 @@ $menu = [
                             <li>
                                 <a class="site-menu__link<?= $isActive ? ' is-active' : '' ?>"
                                     href="<?= url($item['href']) ?>"
-                                    <?= $isActive ? 'aria-current="page"' : '' ?>><?= e($item['label']) ?></a>
+                                    data-label="<?= e($item['label']) ?>"
+                                    <?= $isActive ? 'aria-current="page"' : '' ?>><span class="site-menu__text" style="--menu-name: menu-<?= e($item['key']) ?>"><?= e($item['label']) ?></span></a>
                             </li>
                         <?php endforeach; ?>
                     </ul>

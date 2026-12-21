@@ -41,11 +41,9 @@ $menu = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= isset($page_title) ? e($page_title) . ' | ' : '' ?>Sổ tay canh tác cà chua</title>
 
-    <!-- Nạp Bootstrap TRƯỚC, style.css của nhóm SAU: CSS nạp sau sẽ thắng, nên style.css ghi đè được Bootstrap -->
+    <!-- Nạp Bootstrap TRƯỚC, CSS của nhóm SAU (danh sách ở includes/css_links.php): CSS nạp sau sẽ thắng, nên ghi đè được Bootstrap -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="<?= url('assets/css/style.css?v=' . (int) filemtime(__DIR__ . '/../assets/css/style.css')) ?>">
-
-    <link rel="stylesheet" href="<?= e(url('assets/css/garden-plus.css?v='.filemtime(__DIR__.'/../assets/css/garden-plus.css'))) ?>">
+<?php require __DIR__ . '/css_links.php'; ?>
     <!-- Báo cho CSS biết trình duyệt có chạy JavaScript (nếu có, menu điện thoại mới được ẩn lúc đầu) -->
     <script>
         document.documentElement.classList.add('js');

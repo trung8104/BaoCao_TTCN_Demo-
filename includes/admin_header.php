@@ -16,7 +16,7 @@ $menu = ['dash' => ['Tổng quan', 'admin/index.php'], 'posts' => ['Bài viết'
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= isset($page_title) ? e($page_title) . ' | ' : '' ?>Quản trị</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>">
+<?php $cssArea = 'admin'; require __DIR__ . '/css_links.php'; ?>
 </head>
 <body class="admin-body">
 <nav class="navbar navbar-expand-xl navbar-dark admin-nav">

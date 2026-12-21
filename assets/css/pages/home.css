@@ -5,6 +5,7 @@
    Chữ nhỏ nhất trên trang chủ là .75rem (12px). */
 :root {
   --home-muted: #4d6055;
+  --home-speed: 200ms;                /* tốc độ chung của hiệu ứng rê chuột, bằng đầu trang */
 }
 /* Nhãn mục: đậm và lớn hơn nhãn .eyebrow chung, chỉ áp dụng cho trang chủ */
 .hero-copy .eyebrow,
@@ -256,11 +257,10 @@
   text-decoration: none;
   border: 1px solid var(--line);
   border-radius: .9rem;
-  transition: transform .18s, box-shadow .18s;
+  transition: transform var(--home-speed) ease, box-shadow var(--home-speed) ease;
 }
 .feature-card:hover {
   color: var(--ink);
-  transform: translateY(-3px);
   box-shadow: 0 12px 28px #203b2912;
 }
 /* Màu nền riêng của từng thẻ tính năng */
@@ -342,7 +342,7 @@
   color: var(--ink);
   text-decoration: none;
   border-top: 2px solid #dce4d9;
-  transition: border-color .15s, background .15s;
+  transition: border-color var(--home-speed) ease, background-color var(--home-speed) ease;
 }
 .stage-step:hover {
   color: var(--forest);
@@ -488,7 +488,7 @@
   color: white;
   text-decoration: none;
   font-size: .76rem;
-  transition: background .15s;
+  transition: background-color var(--home-speed) ease;
 }
 .symptom-chips a:hover {
   background: #ffffff1c;
@@ -533,7 +533,7 @@
   border-bottom: 1px solid var(--line);
   color: var(--ink);
   text-decoration: none;
-  transition: background .15s;
+  transition: background-color var(--home-speed) ease;
 }
 .topic-card:hover {
   background: var(--paper);
@@ -556,6 +556,57 @@
   margin-top: auto;
   color: var(--home-muted);
   font-size: .75rem;
+}
+
+/* Hiệu ứng rê chuột cho nút và mũi tên, cùng kiểu với đầu trang */
+.hero-actions .btn-forest,
+.hero-search button,
+.diagnose-intro .btn-forest {
+  transition: background-color var(--home-speed) ease, transform var(--home-speed) ease;
+}
+.hero-search button:hover {
+  background: var(--forest-2);
+}
+.hero-actions .btn-forest:active,
+.hero-search button:active {
+  background: #113c2c;                /* xanh đậm hơn lúc đang bấm, giống nút ở đầu trang */
+}
+.diagnose-intro .btn-forest:hover {
+  background: #e4efd0;
+}
+.hero-secondary-link span,
+.hero-search button span,
+.stage-section .text-link b,
+.diagnose-intro .btn-forest b,
+.topic-section .text-link b {
+  display: inline-block;              /* inline-block thì mới dịch chuyển được */
+  transition: transform var(--home-speed) ease;
+}
+/* Chỉ di chuyển khi có chuột và người dùng không tắt hiệu ứng chuyển động */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .feature-card:hover {
+    transform: translateY(-3px);
+  }
+  .hero-actions .btn-forest:hover:not(:active),
+  .hero-search button:hover:not(:active),
+  .diagnose-intro .btn-forest:hover:not(:active) {
+    transform: translateY(-1px);
+  }
+  .hero-search button:hover span,
+  .stage-section .text-link:hover b,
+  .diagnose-intro .btn-forest:hover b,
+  .topic-section .text-link:hover b {
+    transform: translateX(3px);
+  }
+  .hero-secondary-link:hover span {
+    transform: translateY(3px);       /* mũi tên ↓ nên dịch xuống */
+  }
+}
+/* Người dùng tắt hiệu ứng chuyển động: đổi màu ngay, không chuyển dần */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --home-speed: 0s;
+  }
 }
 
 /* Viền khi dùng bàn phím (phím Tab): vòng xanh rêu giống đầu trang,

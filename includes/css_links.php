@@ -4,7 +4,7 @@
 //   $cssArea = 'admin' → khu quản trị; không đặt → trang công khai
 // KHÔNG đổi thứ tự trong danh sách: file nạp sau sẽ ghi đè file nạp trước.
 $cssFiles = ($cssArea ?? 'public') === 'admin'
-    ? ['style']
+    ? ['style', 'admin']
     : ['style', 'garden-plus'];
 
 // ?v=... là thời điểm sửa file: file thay đổi thì trình duyệt tự tải bản mới

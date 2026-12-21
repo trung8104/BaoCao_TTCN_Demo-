@@ -1,4 +1,4 @@
-'use strict';
+"use strict";
 (() => {
   document.querySelectorAll('[data-gp-submit]').forEach((el) => {
     el.addEventListener('change', () => el.form.requestSubmit());

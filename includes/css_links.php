@@ -5,7 +5,7 @@
 // KHÔNG đổi thứ tự trong danh sách: file nạp sau sẽ ghi đè file nạp trước.
 $cssFiles = ($cssArea ?? 'public') === 'admin'
     ? ['style', 'admin']
-    : ['style', 'pages/account', 'pages/calendar', 'pages/community', 'pages/article', 'garden-plus'];
+    : ['style', 'pages/pests', 'pages/account', 'pages/calendar', 'pages/community', 'pages/article', 'garden-plus'];
 
 // ?v=... là thời điểm sửa file: file thay đổi thì trình duyệt tự tải bản mới
 foreach ($cssFiles as $cssFile): ?>

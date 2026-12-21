@@ -2,59 +2,6 @@
    TRANG LỊCH CANH TÁC (giao diện cũ) | Dùng cho: public/calendar.php (.calendar-note)
    ⚠ Phần lớn mục này không còn dùng: lịch canh tác hiện tại nằm ở các khối bên dưới.
    ========================================== */
-/* Lịch – phần giới thiệu & form */
-/* ⚠ Chưa dùng: .calendar-form (kiểm tra 21/12/2026). */
-.calendar-form {
-  border: 1px solid var(--line);
-  border-radius: .8rem;
-}
-.calendar-form .card-body {
-  padding: 1.2rem;
-}
-.calendar-form .form-control,
-.calendar-form .form-select {
-  min-height: 3rem;                    /* ô nhập và nút "Tạo lịch" cao bằng nhau → thẳng hàng cả đầu lẫn đáy */
-  border-color: #dce4da;
-  padding-top: .65rem;
-  padding-bottom: .65rem;
-}
-.calendar-form .btn-danger {
-  min-height: 3rem;                    /* cùng chiều cao với ô nhập bên cạnh */
-  border: 0;
-  background: var(--forest);
-}
-.calendar-form .btn-danger:hover {
-  background: #103b2a;
-}
-
-/* ⚠ Chưa dùng: calendar-progress, progress-count (kiểm tra 21/12/2026). */
-/* Lịch – thanh tiến độ */
-.calendar-progress {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--line);
-}
-.calendar-progress > div:first-child {
-  margin-right: auto;
-}
-.calendar-progress h2 {
-  margin: .2rem 0 0;
-  font-size: 1.15rem;
-  font-weight: 750;
-}
-.progress-count {
-  display: flex;
-  align-items: baseline;
-  gap: .25rem;
-  color: #738078;
-  font-size: .8rem;
-}
-.progress-count strong {
-  color: var(--forest);
-  font-size: 1.4rem;
-}
 
 /* ⚠ timeline, timeline-content, task-title, task-check chỉ do assets/js/calendar.js tạo, mà không trang nào nạp file JS này (kiểm tra 21/12/2026). */
 /* Lịch – danh sách lịch trình */
@@ -161,49 +108,8 @@
   font-weight: 800;
 }
 
-/* ⚠ Chưa dùng: calendar-form__title, calendar-form__cancel (kiểm tra 21/12/2026). */
-/* Lịch – tiêu đề form (Tạo kế hoạch mới / Chỉnh sửa kế hoạch) */
-.calendar-form__title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-.calendar-form__title h2 {
-  margin: 0;
-  color: var(--ink);
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-.calendar-form__cancel {               /* nút chữ "Hủy chỉnh sửa" */
-  padding: 0;
-  border: 0;
-  color: var(--forest);
-  background: none;
-  font-size: .9rem;
-  font-weight: 600;
-  text-decoration: underline;
-  cursor: pointer;
-}
-.calendar-form__cancel:focus-visible {
-  outline: 3px solid var(--moss);
-  outline-offset: 2px;
-}
-
-/* ⚠ plan-switcher, plan-chip chỉ do assets/js/calendar.js tạo, mà không trang nào nạp file JS này (kiểm tra 21/12/2026). */
+/* ⚠ plan-chip chỉ do assets/js/calendar.js tạo, mà không trang nào nạp file JS này (kiểm tra 21/12/2026). */
 /* Lịch – danh sách các kế hoạch đã tạo (bấm để chọn kế hoạch xem) */
-.plan-switcher {
-  margin-bottom: 1.25rem;
-}
-.plan-switcher__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .6rem;
-  margin: .5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
 .plan-chip {
   display: flex;
   flex-direction: column;
@@ -245,81 +151,18 @@
   font-size: .78rem;
 }
 
-/* ⚠ Chưa dùng: calendar-progress__actions, plan-action*, calendar-empty (kiểm tra 21/12/2026). */
-/* Lịch – nút Sửa / Xóa kế hoạch và trạng thái chưa có kế hoạch */
-.calendar-progress__actions {
-  display: flex;
-  gap: .5rem;
-}
-.plan-action {                         /* kiểu chung của nút "Sửa" và "Xóa kế hoạch" */
-  padding: .3rem .85rem;
-  border: 1.5px solid;                 /* màu viền lấy theo màu chữ (xem hai nút bên dưới) */
-  border-radius: .4rem;
-  background: #fff;
-  font-size: .85rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.plan-action--edit {                   /* "Sửa": màu xanh lá của website */
-  color: var(--forest);
-}
-.plan-action--edit:hover {
-  color: #fff;
-  background: var(--forest);
-}
-.plan-action--delete {                 /* "Xóa kế hoạch": màu đỏ cà chua, báo hiệu thao tác nguy hiểm */
-  color: var(--tomato);
-}
-.plan-action--delete:hover {
-  color: #fff;
-  background: var(--tomato);
-}
-.plan-action:focus-visible {
-  outline: 3px solid var(--moss);
-  outline-offset: 2px;
-}
-.calendar-empty {
-  padding: 2rem 1.25rem;
-  border: 1px dashed #c9cfc3;
-  border-radius: .7rem;
-  color: #5b685f;
-  background: var(--paper);
-  text-align: center;
-}
-/* Điện thoại: thanh tiến độ xuống dòng, mỗi thẻ kế hoạch chiếm cả hàng */
+/* Điện thoại: mỗi thẻ kế hoạch chiếm cả hàng */
 @media (max-width: 575.98px) {
-  .calendar-progress {
-    flex-wrap: wrap;
-  }
   .plan-chip {
     flex: 1 1 100%;
   }
 }
 
-/* Điện thoại – giao diện cũ */
-@media (max-width: 767px) {
-  /* ⚠ Chưa dùng: .calendar-progress (kiểm tra 21/12/2026) */
-  /* Lịch – thanh tiến độ */
-  .calendar-progress {
-    flex-wrap: wrap;
-  }
-  .calendar-progress > div:first-child {
-    flex: 1 0 100%;
-  }
-  .calendar-progress .btn {
-    margin-left: auto;
-  }
-}
-
 /* ==========================================
    LỊCH CANH TÁC – kế hoạch, dòng thời gian, theo dõi, lịch sử | Dùng cho: public/calendar.php
-   ⚠ Một số class không trang nào dùng: variety-*, garden-profile*, garden-content-grid, garden-smart-*,
-     garden-insight*, insight-icon, garden-monitoring, garden-login-required*, garden-register-link,
-     garden-preview-varieties, garden-history-readonly-note (kiểm tra 21/12/2026).
    ========================================== */
 /* Nút xanh đậm dùng chung cho form tài khoản và các form của lịch canh tác */
 .account-card .btn-forest,
-.garden-profile .btn-forest,
 .garden-new-plan .btn-forest,
 .monitoring-form .btn-forest,
 .garden-finish-form .btn-forest {
@@ -338,7 +181,6 @@
 }
 
 .account-card .btn-forest:hover,
-.garden-profile .btn-forest:hover,
 .garden-new-plan .btn-forest:hover,
 .monitoring-form .btn-forest:hover,
 .garden-finish-form .btn-forest:hover {
@@ -370,8 +212,7 @@
     padding-bottom: .2rem;
 }
 
-/* Khung "Tạo kế hoạch mới": thẻ <details> bấm để mở ra form (.garden-profile không còn dùng) */
-.garden-profile,
+/* Khung "Tạo kế hoạch mới": thẻ <details> bấm để mở ra form */
 .garden-new-plan {
     border: 1px solid var(--line);
     border-radius: .85rem;
@@ -467,42 +308,12 @@
     white-space: nowrap;
 }
 
-/* ⚠ .garden-profile, .garden-profile__form: không trang nào dùng (kiểm tra 21/12/2026) */
-.garden-profile .card-body {
-    display: grid;
-    grid-template-columns: minmax(210px, .8fr) 1.8fr;
-    align-items: center;
-    gap: 1.4rem;
-    padding: 1.25rem;
-}
-
-.garden-profile h2,
 .garden-new-plan h2 {
     margin: .25rem 0 .4rem;
     font-size: 1.18rem;
     font-weight: 750;
 }
 
-.garden-profile p {
-    margin: 0;
-    color: #758179;
-    font-size: .85rem;
-}
-
-.garden-profile__form {
-    display: grid;
-    grid-template-columns: 1fr 1.25fr 1.25fr auto;
-    align-items: end;
-    gap: .55rem;
-}
-
-.garden-profile__form .form-label {
-    margin-bottom: .25rem;
-    font-size: .78rem;
-    font-weight: 650;
-}
-
-.garden-profile__form .form-select,
 .garden-new-plan .form-select,
 .garden-new-plan .form-control {
     min-height: 2.8rem;
@@ -515,56 +326,7 @@
     font-weight: 650;
 }
 
-/* ⚠ variety-cards, variety-mini, variety-sources: không trang nào dùng (kiểm tra 21/12/2026) */
-.variety-cards {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: .6rem;
-}
-
-.variety-mini {
-    min-width: 0;
-    padding: .8rem;
-    border: 1px solid #e3e9df;
-    border-radius: .65rem;
-    background: #fbfcf9;
-}
-
-.variety-mini>span {
-    display: block;
-    color: var(--forest);
-    font-size: .66rem;
-    font-weight: 700;
-    line-height: 1.4;
-}
-
-.variety-mini h3 {
-    margin: .35rem 0;
-    font-size: .87rem;
-    font-weight: 750;
-}
-
-.variety-mini p {
-    display: -webkit-box;
-    margin: 0;
-    overflow: hidden;
-    color: #748078;
-    font-size: .72rem;
-    line-height: 1.5;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-}
-
-.variety-mini>small {
-    display: block;
-    margin-top: .35rem;
-    color: #7b877e;
-    font-size: .68rem;
-    line-height: 1.45;
-}
-
 /* Liên kết nguồn tham khảo (.source-links vẫn dùng ở calendar.php) */
-.variety-sources,
 .source-links {
     display: flex;
     flex-wrap: wrap;
@@ -572,7 +334,6 @@
     margin-top: .5rem;
 }
 
-.variety-sources a,
 .source-links a {
     color: var(--forest);
     font-size: .7rem;
@@ -722,63 +483,6 @@
     border-color: #dce4da;
 }
 
-/* ⚠ garden-insight-grid, garden-insight, insight-icon: không trang nào dùng (kiểm tra 21/12/2026) */
-.garden-insight-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .8rem;
-    margin: .8rem 0;
-}
-
-.garden-insight {
-    position: relative;
-    min-height: 175px;
-    padding: 1.1rem 1.2rem;
-    border: 1px solid var(--line);
-    border-radius: .85rem;
-    background: #fff;
-}
-
-.garden-insight--stage {
-    background: #f6f8f1;
-}
-
-.garden-insight .eyebrow {
-    color: #7b887f;
-}
-
-.garden-insight h3 {
-    margin: .35rem 0 .45rem;
-    font-size: 1.05rem;
-    font-weight: 750;
-}
-
-.garden-insight p {
-    max-width: 680px;
-    margin: .35rem 0;
-    color: #68766e;
-    font-size: .86rem;
-    line-height: 1.55;
-}
-
-.garden-insight p.garden-context-advice {
-    margin-top: .6rem;
-    padding: .6rem .7rem;
-    border-left: 3px solid #9bb787;
-    border-radius: 0 .45rem .45rem 0;
-    color: #56675b;
-    background: #fff;
-    font-size: .78rem;
-}
-
-.insight-icon {
-    position: absolute;
-    top: .7rem;
-    right: 1rem;
-    color: #94ad82;
-    font-size: 1.6rem;
-}
-
 /* Form chọn lại giai đoạn bằng tay + dòng "Giai đoạn khi lưu" */
 .stage-override-form {
     max-width: 370px;
@@ -795,19 +499,8 @@
     font-size: .75rem;
 }
 
-/* ⚠ .garden-content-grid: không trang nào dùng (kiểm tra 21/12/2026) */
-.garden-content-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(270px, .85fr);
-    gap: 1.1rem;
-    align-items: start;
-    margin-top: 1.1rem;
-}
-
-/* Khung trắng chung của các khối nội dung (.garden-smart-card, .garden-monitoring không còn dùng) */
+/* Khung trắng chung của các khối nội dung */
 .garden-timeline-panel,
-.garden-smart-card,
-.garden-monitoring,
 .garden-history {
     padding: 1.2rem;
     border: 1px solid var(--line);
@@ -933,18 +626,6 @@
     background: var(--forest);
 }
 
-/* ⚠ garden-smart-panel, garden-smart-card: không trang nào dùng (kiểm tra 21/12/2026) */
-.garden-smart-panel {
-    display: grid;
-    gap: .8rem;
-}
-
-.garden-smart-card h2 {
-    margin: .35rem 0 .7rem;
-    font-size: 1rem;
-    font-weight: 750;
-}
-
 /* Bài viết gợi ý và sâu bệnh cần để ý trong giai đoạn */
 .smart-link-list,
 .watch-list {
@@ -985,18 +666,6 @@
     color: #748078;
     font-size: .73rem;
     line-height: 1.45;
-}
-
-.garden-smart-card .text-link {
-    color: var(--forest);
-    font-size: .8rem;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-/* ⚠ .garden-monitoring: không trang nào dùng (kiểm tra 21/12/2026) */
-.garden-monitoring {
-    margin-top: 1rem;
 }
 
 /* Ghi chú khi nhật ký của giai đoạn chưa mở */
@@ -1209,16 +878,6 @@
     color: #315d3d;
 }
 
-/* ⚠ .garden-history-readonly-note: không trang nào dùng (kiểm tra 21/12/2026) */
-.garden-history-readonly-note {
-    margin: 0;
-    padding: .75rem .9rem;
-    border-radius: .6rem;
-    color: #56675b;
-    background: #f2f6ef;
-    font-size: .8rem;
-}
-
 /* Dấu "Đã hoàn thành / Chưa ghi nhận" của từng công việc */
 .garden-task-record {
     display: grid;
@@ -1264,78 +923,8 @@
     color: #758179;
 }
 
-/* ⚠ garden-login-required*, garden-register-link: không trang nào dùng (kiểm tra 21/12/2026) */
-.garden-login-required {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.2rem;
-    margin: .4rem 0 2rem;
-    padding: 1.1rem 1.25rem;
-    border: 1px solid #cbdcc5;
-    border-radius: .85rem;
-    background: #f2f7ee;
-}
-
-.garden-login-required>div:first-child {
-    display: flex;
-    align-items: center;
-    gap: .8rem;
-}
-
-.garden-login-required__icon {
-    display: grid;
-    place-items: center;
-    flex: 0 0 2.5rem;
-    height: 2.5rem;
-    border-radius: 50%;
-    color: var(--forest);
-    background: #e0ebd8;
-    font-size: 1.15rem;
-}
-
-.garden-login-required h2 {
-    margin: 0 0 .2rem;
-    color: var(--forest);
-    font-size: 1rem;
-    font-weight: 750;
-}
-
-.garden-login-required p {
-    margin: 0;
-    color: #718078;
-    font-size: .82rem;
-}
-
-.garden-login-required__actions {
-    display: flex;
-    align-items: center;
-    gap: .85rem;
-    flex: 0 0 auto;
-}
-
-.garden-login-required__actions .btn-forest {
-    display: inline-flex;
-    align-items: center;
-    gap: .45rem;
-    padding: .65rem .9rem;
-    border-radius: .5rem;
-    color: #fff;
-    background: var(--forest);
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.garden-register-link {
-    color: var(--forest);
-    font-size: .85rem;
-    font-weight: 700;
-    text-underline-offset: 2px;
-}
-
-/* Khách chưa đăng nhập: các thẻ giới thiệu chức năng, bấm để đăng nhập (.garden-preview-varieties không còn dùng) */
-.garden-preview-section,
-.garden-preview-varieties {
+/* Khách chưa đăng nhập: các thẻ giới thiệu chức năng, bấm để đăng nhập */
+.garden-preview-section {
     margin: 1.5rem 0 2rem;
 }
 
@@ -1398,28 +987,7 @@
    Phải nằm sau các quy tắc trên máy tính thì mới ghi đè được.
    ========================================== */
 @media (max-width: 991.98px) {
-    /* Lịch canh tác (calendar.php); variety-*, garden-profile*, garden-content-grid, garden-smart-panel không còn dùng */
-    .variety-cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .garden-preview-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .garden-profile .card-body {
-        grid-template-columns: 1fr;
-    }
-
-    .garden-profile__form {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .garden-content-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .garden-smart-panel {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -1435,16 +1003,11 @@
 
 @media (max-width: 767.98px) {
     /* Vài lưới về 1 cột */
-    .garden-insight-grid,
     .monitoring-grid {
         grid-template-columns: 1fr;
     }
 
     /* Lịch canh tác (calendar.php) */
-    .garden-login-required {
-        align-items: flex-start;
-        flex-direction: column;
-    }
 
     .garden-intro {
         align-items: flex-start;
@@ -1469,10 +1032,6 @@
         gap: .4rem;
     }
 
-    .garden-smart-panel {
-        grid-template-columns: 1fr;
-    }
-
     .garden-finish-card {
         grid-template-columns: 1fr;
     }
@@ -1488,15 +1047,8 @@
 
 @media (max-width: 575.98px) {
     /* Lịch canh tác (calendar.php) */
-    .variety-cards {
-        grid-template-columns: 1fr;
-    }
 
     .garden-preview-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .garden-profile__form {
         grid-template-columns: 1fr;
     }
 
@@ -1526,8 +1078,6 @@
     }
 
     .garden-timeline-panel,
-    .garden-smart-card,
-    .garden-monitoring,
     .garden-history {
         padding: .9rem;
     }
@@ -1590,19 +1140,6 @@
     display: none;
 }
 
-/* ⚠ .garden-phase-nav__dot: không trang nào dùng (kiểm tra 21/12/2026) */
-.garden-phase-nav__dot {
-    position: relative;
-    z-index: 1;
-    display: block;
-    width: 1rem;
-    height: 1rem;
-    margin-bottom: .2rem;
-    border: 3px solid #d4e1d0;
-    border-radius: 50%;
-    background: #fff;
-}
-
 .garden-phase-nav__item strong {
     font-size: .8rem;
     line-height: 1.3;
@@ -1615,12 +1152,6 @@
 
 .garden-phase-nav__item.is-current {
     color: var(--forest);
-}
-
-.garden-phase-nav__item.is-current .garden-phase-nav__dot {
-    border-color: var(--forest);
-    background: var(--forest);
-    box-shadow: 0 0 0 3px #e1ecdc;
 }
 
 .garden-phase-nav__item:hover {

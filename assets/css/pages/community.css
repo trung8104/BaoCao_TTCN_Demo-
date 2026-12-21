@@ -260,7 +260,7 @@
     min-height: 180px;
 }
 
-/* ⚠ Cột thứ 5 (6rem) dành cho .forum-thread-latest, mà không trang nào còn dùng; quy tắc này ghi đè bản 4 cột cũ */
+/* ⚠ Cột thứ 5 (6rem) đang để trống: trước đây dành cho .forum-thread-latest (đã xóa) */
 .forum-thread-row {
     display: grid;
     grid-template-columns: 2.5rem minmax(0, 1fr) 3.2rem 3.5rem 6rem;
@@ -372,8 +372,7 @@
 }
 
 .forum-thread-count span,
-.forum-thread-views span,
-.forum-thread-latest small {
+.forum-thread-views span {
     color: #929b94;
     font-size: .63rem;
 }
@@ -382,21 +381,6 @@
     display: grid;
     color: #76847a;
     text-align: center;
-}
-
-/* ⚠ .forum-thread-latest: không trang nào dùng (kiểm tra 21/12/2026) */
-.forum-thread-latest {
-    display: grid;
-    min-width: 0;
-    text-align: right;
-}
-
-.forum-thread-latest span {
-    overflow: hidden;
-    color: #53675a;
-    font-size: .7rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
 /* Cột chủ đề nổi bật */
@@ -945,9 +929,6 @@
         grid-template-columns: 2.5rem minmax(0, 1fr) 3.2rem 3.5rem;
     }
 
-    .forum-thread-latest {
-        display: none;
-    }
 }
 
 @media (max-width: 767.98px) {

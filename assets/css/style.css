@@ -507,25 +507,7 @@ a {
   text-decoration: none;
 }
 
-/* Thẻ bài viết */
-/* ⚠ .latest-section: không trang nào dùng (kiểm tra 21/12/2026). */
-.latest-section .card-post {
-  border-color: var(--line);
-  border-radius: .85rem;
-}
-.latest-section .card-post:hover {
-  box-shadow: 0 10px 28px #203b2912;
-}
-.latest-section .thumb-empty {
-  color: #54805c;
-  background: #eef3e9;
-}
-.latest-section .card-footer {
-  color: #849087 !important;
-}
-
-/* ⚠ source-note, source-mark, source-stats: không trang nào dùng (kiểm tra 21/12/2026). .empty-library vẫn dùng (search.php). */
-/* Ghi chú & trạng thái trống */
+/* Trạng thái trống khi không tìm thấy kết quả (search.php) */
 .empty-library {
   display: flex;
   align-items: center;
@@ -555,35 +537,6 @@ a {
   font-size: .8rem;
   font-weight: 700;
   text-decoration: none;
-}
-/* Ghi chú nguồn tài liệu (chưa dùng) */
-.source-note {
-  display: flex;
-  align-items: flex-start;
-  gap: .75rem;
-  padding: .9rem 1rem;
-  background: var(--paper);
-  border-radius: .7rem;
-  color: #748076;
-  font-size: .75rem;
-}
-.source-mark {
-  display: grid;
-  place-items: center;
-  flex: 0 0 20px;
-  height: 20px;
-  border-radius: 50%;
-  color: var(--forest);
-  background: #e3eadb;
-  font-weight: 800;
-}
-.source-note p {
-  margin: 0;
-}
-.source-stats {
-  flex: 0 0 auto;
-  color: #8c988d;
-  white-space: nowrap;
 }
 
 /* ⚠ Chưa dùng: không trang nào có class confirm-dialog (kiểm tra 21/12/2026). Chưa xóa. */
@@ -722,13 +675,6 @@ a {
   }
   .empty-library > a {
     margin-left: 2.5rem;
-  }
-  /* ⚠ .source-note, .source-stats: không trang nào dùng (kiểm tra 21/12/2026) */
-  .source-note {
-    flex-wrap: wrap;
-  }
-  .source-stats {
-    margin-left: 2rem;
   }
 }
 

@@ -29,11 +29,6 @@
   max-width: 700px
 }
 
-.gp-hero-art {
-  font-size: clamp(54px, 10vw, 110px);
-  line-height: 1
-}
-
 .gp-actions {
   display: flex;
   align-items: center;
@@ -418,9 +413,6 @@
   }
   .gp-kpis small {
     font-size: .73rem
-  }
-  .gp-hero-art {
-    font-size: 50px
   }
   .gp-hero {
     align-items: flex-start

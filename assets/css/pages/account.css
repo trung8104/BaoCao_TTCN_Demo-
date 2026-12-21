@@ -1,6 +1,6 @@
 /* ==========================================
    TRANG TÀI KHOẢN | Dùng cho: public/account.php, public/register.php
-   ⚠ .account-grid không trang nào dùng. Khối .garden-intro ở giữa file này thuộc calendar.php.
+   Khối .garden-intro ở giữa file này thuộc calendar.php.
    ========================================== */
 /* Khung chung của các trang tài khoản: đăng nhập, đăng ký, hồ sơ */
 .account-page {
@@ -49,14 +49,6 @@
 .garden-intro>p {
     max-width: 760px;
     color: #718078;
-}
-
-/* ⚠ .account-grid: không trang nào dùng (kiểm tra 21/12/2026) */
-.account-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.2rem;
-    margin-top: 1.5rem;
 }
 
 /* Thẻ trắng chứa form */
@@ -235,7 +227,6 @@
 @media (max-width: 767.98px) {
 
     /* Tài khoản (account.php): về 1 cột */
-    .account-grid,
     .account-profile-layout {
         grid-template-columns: 1fr;
     }

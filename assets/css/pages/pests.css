@@ -1,187 +1,21 @@
 /* ====================================================================
    TRA CỨU SÂU BỆNH + CHẨN ĐOÁN | Dùng cho: public/pests.php, assets/js/diagnosis.js
-   A. Trang tra cứu: thẻ kết quả (đang dùng), cột lọc cũ (không dùng)
-   B. Bảng hỏi chẩn đoán kiểu cũ – KHÔNG DÙNG
-   C. Sơ đồ cây, chọn bộ phận: bản mở rộng, bị khối E ghi đè
-   D. Bản rút gọn của khối B – KHÔNG DÙNG
-   E. Trang chẩn đoán – bản đang dùng
-   F. Màn hình ≤ 575px (luôn để ở cuối file)
+   A. Thẻ sâu bệnh, nút, số kết quả
+   B. Sơ đồ cây, chọn bộ phận: bản mở rộng, bị khối C ghi đè
+   C. Trang chẩn đoán – bản đang dùng
+   D. Màn hình ≤ 575px (luôn để ở cuối file)
    Giữ nguyên thứ tự các khối: khối sau ghi đè khối trước.
    ==================================================================== */
 
 /* ==========================================
    A. TRANG TRA CỨU SÂU BỆNH | Dùng cho: public/pests.php
    ========================================== */
-/* ⚠ Cột lọc bên dưới (pest-page, pest-sidebar, filter-panel, filter-field, symptom-group__*, symptom-option)
-   không còn dùng (kiểm tra 21/12/2026): pests.php hiện dùng khối E. Thẻ kết quả (pest-grid, pest-card) vẫn dùng. */
-/* ---- Khung trang: cột lọc bên trái + kết quả bên phải ---- */
-.pest-page {
-  --sidebar-width: clamp(240px, 17vw, 300px);          /* bề rộng cột lọc: nhỏ gọn, co theo màn hình */
-  display: grid;
-  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);   /* minmax(0, …) giúp cột kết quả không bị phình ra ngoài */
-}
-
-/* ---- Cột lọc ---- */
-.pest-sidebar {
-  background: var(--panel);                             /* nền xám xanh chạy hết chiều cao trang */
-  border-right: 1px solid var(--line);
-}
-.filter-panel {
-  position: sticky;
-  top: var(--header-height);                            /* dính NGAY DƯỚI header, không đè lên header */
-  display: flex;
-  flex-direction: column;
-  height: calc(100vh - var(--header-height));           /* vừa đủ một màn hình, phần dài hơn thì cuộn bên trong */
-}
-.filter-panel__scroll {
-  flex: 1;
-  padding: 1.25rem 1.25rem 1rem;
-  overflow-y: auto;
-}
-.filter-panel__title {
-  margin: 0;
-  color: var(--forest);
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -.02em;
-}
-.filter-panel__hint {
-  margin: .3rem 0 1.4rem;
-  color: #5b685f;
-  font-size: .82rem;
-  line-height: 1.5;
-}
-/* Hai nút luôn hiện ở đáy cột lọc */
-.filter-panel__actions {
-  display: grid;
-  gap: .5rem;
-  padding: .9rem 1.25rem;
-  border-top: 1px solid #d5dbcd;
-  background: var(--panel);
-}
-
-/* ---- Ô nhập "Tên sâu bệnh" và "Loại" ---- */
-.filter-field {
-  margin-bottom: 1.1rem;
-}
-.filter-field__label {                                  /* nhãn nhỏ viết hoa, giống mẫu National Geographic */
-  display: block;
-  margin-bottom: .4rem;
-  color: var(--ink);
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-.filter-field__input {
-  width: 100%;
-  padding: .5rem .7rem;
-  border: 1px solid #c9cfc3;
-  border-radius: .4rem;
-  color: var(--ink);
-  background: #fff;
-  font-size: .9rem;
-}
-.filter-field__input:focus {
-  border-color: var(--forest-2);
-  outline: 2px solid var(--moss);
-}
-
-/* ---- Bộ lọc triệu chứng: mỗi bộ phận là một khối đóng/mở ----
-   HTML: <details class="symptom-group"> chứa <summary class="symptom-group__head"> (dòng bấm được)
-   và <div class="symptom-group__body"> (các ô tick, chỉ hiện khi khối đang mở) */
+/* Đường kẻ phía trên mỗi nhóm triệu chứng – hiện chỉ trang chủ dùng (public/index.php) */
 .symptom-group {
   border-top: 1px solid #c9cfc3;                        /* đường kẻ ngăn giữa các nhóm */
 }
-.symptom-filter .symptom-group:last-child {
-  border-bottom: 1px solid #c9cfc3;
-}
-.symptom-group__head {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  padding: .85rem .1rem;
-  color: var(--ink);
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  list-style: none;                                     /* bỏ mũi tên mặc định của trình duyệt */
-  cursor: pointer;
-  user-select: none;
-}
-.symptom-group__head::-webkit-details-marker {          /* bỏ mũi tên mặc định (Safari / Chrome cũ) */
-  display: none;
-}
-.symptom-group__head:hover {
-  color: var(--forest);
-}
-.symptom-group__head:focus-visible {
-  outline: 3px solid var(--moss);
-  outline-offset: 2px;
-}
 
-/* Mũi tên ⌄ / ⌃ ở mép phải, vẽ bằng CSS (hai cạnh của một ô vuông xoay 45°) nên luôn nằm GIỮA dòng,
-   không phụ thuộc phông chữ như ký tự ⌄ ⌃.
-   translateY kéo hình lên/xuống một chút vì đỉnh nhọn của mũi tên làm hình lệch khỏi tâm ô vuông.
-   Muốn dùng đúng ký tự thay thế: xóa các dòng width … transform rồi đặt  content: '\2304'  (⌄)
-   và ở trạng thái mở  content: '\2303'  (⌃) */
-.symptom-group__head::after {
-  content: '';
-  flex: none;
-  width: .5rem;
-  height: .5rem;
-  margin: 0 .35rem 0 auto;                              /* auto bên trái = đẩy mũi tên sang mép phải */
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: translateY(-.18rem) rotate(45deg);         /* ⌄ mũi tên xuống = đang đóng */
-}
-.symptom-group[open] > .symptom-group__head::after {
-  transform: translateY(.1rem) rotate(-135deg);         /* ⌃ mũi tên lên = đang mở */
-}
-
-/* Số nhỏ màu xanh = số triệu chứng đã tick trong nhóm */
-.symptom-group__count {
-  min-width: 1.4rem;
-  padding: 0 .4rem;
-  border-radius: 1rem;
-  color: #fff;
-  background: var(--forest);
-  font-size: .7rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.4rem;
-  text-align: center;
-}
-
-/* Các ô tick hiện ra khi nhóm đang mở */
-.symptom-group__body {
-  padding: 0 .1rem .85rem;
-}
-.symptom-option {
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-  padding: .35rem 0;
-  font-size: .88rem;
-  cursor: pointer;
-}
-.symptom-option:hover {
-  color: var(--forest);
-}
-.symptom-option__box {
-  flex: none;
-  width: 1.05rem;
-  height: 1.05rem;
-  margin: 0;
-  accent-color: var(--forest);                          /* màu dấu tick */
-  cursor: pointer;
-}
-.symptom-option__text {
-  line-height: 1.35;
-}
-
-/* ---- Nút "Tra cứu" và "Xóa lựa chọn" ---- */
+/* ---- Nút "Tra cứu" ---- */
 .filter-btn {
   display: block;
   padding: .6rem 1rem;
@@ -200,20 +34,8 @@
   color: #fff;
   background: var(--forest-2);
 }
-.filter-btn--ghost {                                    /* nút phụ: chỉ có viền */
-  color: var(--forest);
-  background: transparent;
-}
-.filter-btn--ghost:hover {
-  color: var(--forest);
-  background: #fff;
-}
 
 /* ---- Cột kết quả ---- */
-/* ⚠ .pest-results không trang nào dùng (kiểm tra 21/12/2026); .pest-results__count và .pest-empty vẫn dùng. */
-.pest-results {
-  padding: 1.25rem clamp(1rem, 2.2vw, 2.5rem) 3rem;
-}
 .pest-results__count {
   margin: 0 0 1.25rem;
   color: var(--ink);
@@ -324,264 +146,20 @@
 
 /* Máy tính bảng và điện thoại: cột lọc nằm trên đầu trang, không dính nữa */
 @media (max-width: 991.98px) {
-  .pest-page {
-    display: block;
-  }
-  .pest-sidebar {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .filter-panel {
-    position: static;
-    height: auto;
-  }
-  .filter-panel__scroll {
-    overflow: visible;
-  }
   .pest-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 /* Điện thoại: lưới thẻ 1 cột */
 @media (max-width: 575.98px) {
-  .pest-results {
-    padding: 1rem;
-  }
   .pest-grid {
     grid-template-columns: 1fr;
   }
 }
 
 /* ==========================================
-   B. BẢNG HỎI CHẨN ĐOÁN KIỂU CŨ – KHÔNG DÙNG | Dùng cho: không trang nào
-   ⚠ Không trang nào dùng diagnosis-form, body-part-*, symptom-step-group, diagnosis-context, ... (kiểm tra 21/12/2026).
-   ========================================== */
-/* Thanh 3 bước của bảng hỏi */
-.diagnosis-form .diagnosis-progress {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: .35rem;
-    margin: 0 0 1.1rem;
-    padding: 0;
-    list-style: none;
-}
-
-.diagnosis-progress li {
-    padding: .4rem .2rem;
-    border-bottom: 2px solid #dfe6dc;
-    color: #879188;
-    font-size: .68rem;
-    text-align: center;
-}
-
-.diagnosis-progress li.is-active {
-    border-color: var(--forest);
-    color: var(--forest);
-    font-weight: 750;
-}
-
-.diagnosis-step h2 {
-    margin: .3rem 0;
-    font-size: 1rem;
-    font-weight: 750;
-}
-
-.diagnosis-step h3 {
-    margin: .3rem 0 .5rem;
-    font-size: .85rem;
-    font-weight: 700;
-}
-
-/* Bước 1: chọn bộ phận cây */
-.body-part-choices {
-    display: grid;
-    gap: .45rem;
-    margin: .8rem 0 1rem;
-}
-
-.body-part-choice {
-    display: block;
-    cursor: pointer;
-}
-
-.body-part-choice input {
-    position: absolute;
-    opacity: 0;
-}
-
-.body-part-choice>span {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: .65rem .75rem;
-    border: 1px solid #dfe6dc;
-    border-radius: .55rem;
-    background: #fff;
-}
-
-.body-part-choice small {
-    color: #879188;
-    font-size: .7rem;
-}
-
-.body-part-choice input:checked+span {
-    border-color: var(--forest);
-    background: #eef3e9;
-    box-shadow: inset 0 0 0 1px var(--forest);
-}
-
-.body-part-choice input:focus-visible+span {
-    outline: 3px solid #a6be83;
-    outline-offset: 2px;
-}
-
-/* Bước 2: chọn triệu chứng theo nhóm + nút chuyển bước */
-.symptom-step-group {
-    margin: .6rem 0;
-}
-
-.diagnosis-form .symptom-step-group {
-    overflow: hidden;
-    border: 1px solid #dfe6dc;
-    border-radius: .6rem;
-    background: #fff;
-}
-
-.diagnosis-form .symptom-group__head {
-    padding: .7rem .65rem;
-    font-size: .8rem;
-    letter-spacing: 0;
-    text-transform: none;
-}
-
-.diagnosis-form .symptom-group__body {
-    max-height: 16rem;
-    overflow-y: auto;
-    padding: 0 .65rem .55rem;
-}
-
-.symptom-step-group .symptom-option {
-    padding: .55rem .6rem;
-    border-bottom: 1px solid #edf0ea;
-}
-
-.diagnosis-step-actions {
-    display: flex;
-    justify-content: space-between;
-    gap: .5rem;
-    margin: 1rem 0 .4rem;
-}
-
-.diagnosis-step-actions .btn-forest {
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    padding: .6rem .85rem;
-    border: 0;
-    border-radius: .5rem;
-    color: #fff;
-    background: var(--forest);
-    font-weight: 700;
-}
-
-/* Bước 3: thông tin bổ sung + danh sách triệu chứng đã chọn */
-.diagnosis-context {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: .8rem;
-    margin-bottom: 1rem;
-}
-
-.diagnosis-context>div {
-    padding: 1rem;
-    border: 1px solid var(--line);
-    border-radius: .75rem;
-    background: #f7f9f5;
-}
-
-.diagnosis-context h2 {
-    margin: .25rem 0;
-    font-size: 1rem;
-    font-weight: 750;
-}
-
-.diagnosis-context p {
-    margin: .3rem 0;
-    color: #68766e;
-    font-size: .82rem;
-}
-
-.diagnosis-context small {
-    color: #7d8980;
-    font-size: .75rem;
-}
-
-.diagnosis-selected {
-    margin: 0 0 1rem;
-    padding: .9rem 1rem;
-    border: 1px solid var(--line);
-    border-radius: .7rem;
-    background: #fbfcf9;
-}
-
-.diagnosis-selected h2 {
-    margin: 0 0 .6rem;
-    color: var(--forest);
-    font-size: .95rem;
-    font-weight: 750;
-}
-
-.diagnosis-selected__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .45rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.diagnosis-selected__list li {
-    display: grid;
-    gap: .12rem;
-    padding: .4rem .6rem;
-    border-radius: .5rem;
-    background: #eef3e9;
-    font-size: .78rem;
-}
-
-.diagnosis-selected__list small {
-    color: #68766e;
-    font-size: .68rem;
-}
-
-/* Liên kết sâu bệnh cần để ý + lời lưu ý cuối trang */
-.watch-chip-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .4rem;
-}
-
-.watch-chip-list a {
-    padding: .3rem .55rem;
-    border-radius: 99px;
-    color: var(--forest);
-    background: #e8efe3;
-    font-size: .73rem;
-    text-decoration: none;
-}
-
-.diagnosis-disclaimer {
-    margin-top: 1.2rem;
-    padding: .8rem 1rem;
-    border-radius: .6rem;
-    color: #6d776e;
-    background: #f5f6ef;
-    font-size: .78rem;
-}
-
-/* ==========================================
-   C. CHẨN ĐOÁN – SƠ ĐỒ CÂY, CHỌN BỘ PHẬN (bản mở rộng) | Dùng cho: public/pests.php (bị khối E ghi đè)
-   ⚠ Mọi quy tắc ở đây đều được viết lại trong khối E (nằm sau nên khối E thắng). Sửa ở khối E, không sửa ở đây.
+   B. CHẨN ĐOÁN – SƠ ĐỒ CÂY, CHỌN BỘ PHẬN (bản mở rộng) | Dùng cho: public/pests.php (bị khối C ghi đè)
+   ⚠ Mọi quy tắc ở đây đều được viết lại trong khối C (nằm sau nên khối C thắng). Sửa ở khối C, không sửa ở đây.
    ========================================== */
 /* Khung trang, tiêu đề và form chọn */
 .diagnosis-picker {
@@ -701,239 +279,13 @@
     stroke-width: 48;
 }
 
-/* ⚠ .plant-hit-area--branch: không trang nào dùng (kiểm tra 21/12/2026) */
-.tomato-plant-hotspots .plant-part--stem .plant-hit-area--branch {
-    stroke-width: 21;
-}
-
 .tomato-plant-hotspots .plant-part--root .plant-hit-area {
     fill: none;
     stroke-width: 46;
 }
 
 /* ==========================================
-   D. BẢN RÚT GỌN CỦA khối B – KHÔNG DÙNG | Dùng cho: không trang nào
-   ========================================== */
-.diagnosis-form .diagnosis-progress {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: .35rem;
-    margin: 0 0 1.1rem;
-    padding: 0;
-    list-style: none;
-}
-
-.diagnosis-progress li {
-    padding: .4rem .2rem;
-    border-bottom: 2px solid #dfe6dc;
-    color: #879188;
-    font-size: .68rem;
-    text-align: center;
-}
-
-.diagnosis-progress li.is-active {
-    border-color: var(--forest);
-    color: var(--forest);
-    font-weight: 750;
-}
-
-.diagnosis-step h2 {
-    margin: .3rem 0;
-    font-size: 1rem;
-    font-weight: 750;
-}
-
-.diagnosis-step h3 {
-    margin: .3rem 0 .5rem;
-    font-size: .85rem;
-    font-weight: 700;
-}
-
-.body-part-choices {
-    display: grid;
-    gap: .45rem;
-    margin: .8rem 0 1rem;
-}
-
-.body-part-choice {
-    display: block;
-    cursor: pointer;
-}
-
-.body-part-choice input {
-    position: absolute;
-    opacity: 0;
-}
-
-.body-part-choice>span {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: .65rem .75rem;
-    border: 1px solid #dfe6dc;
-    border-radius: .55rem;
-    background: #fff;
-}
-
-.body-part-choice small {
-    color: #879188;
-    font-size: .7rem;
-}
-
-.body-part-choice input:checked+span {
-    border-color: var(--forest);
-    background: #eef3e9;
-    box-shadow: inset 0 0 0 1px var(--forest);
-}
-
-.body-part-choice input:focus-visible+span {
-    outline: 3px solid #a6be83;
-    outline-offset: 2px;
-}
-
-.symptom-step-group {
-    margin: .6rem 0;
-}
-
-.diagnosis-form .symptom-step-group {
-    overflow: hidden;
-    border: 1px solid #dfe6dc;
-    border-radius: .6rem;
-    background: #fff;
-}
-
-.diagnosis-form .symptom-group__head {
-    padding: .7rem .65rem;
-    font-size: .8rem;
-    letter-spacing: 0;
-    text-transform: none;
-}
-
-.diagnosis-form .symptom-group__body {
-    max-height: 16rem;
-    overflow-y: auto;
-    padding: 0 .65rem .55rem;
-}
-
-.symptom-step-group .symptom-option {
-    padding: .55rem .6rem;
-    border-bottom: 1px solid #edf0ea;
-}
-
-.diagnosis-step-actions {
-    display: flex;
-    justify-content: space-between;
-    gap: .5rem;
-    margin: 1rem 0 .4rem;
-}
-
-.diagnosis-step-actions .btn-forest {
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    padding: .6rem .85rem;
-    border: 0;
-    border-radius: .5rem;
-    color: #fff;
-    background: var(--forest);
-    font-weight: 700;
-}
-
-.diagnosis-context {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: .8rem;
-    margin-bottom: 1rem;
-}
-
-.diagnosis-context>div {
-    padding: 1rem;
-    border: 1px solid var(--line);
-    border-radius: .75rem;
-    background: #f7f9f5;
-}
-
-.diagnosis-context h2 {
-    margin: .25rem 0;
-    font-size: 1rem;
-    font-weight: 750;
-}
-
-.diagnosis-context p {
-    margin: .3rem 0;
-    color: #68766e;
-    font-size: .82rem;
-}
-
-.diagnosis-context small {
-    color: #7d8980;
-    font-size: .75rem;
-}
-
-.diagnosis-selected {
-    margin: 0 0 1rem;
-    padding: .9rem 1rem;
-    border: 1px solid var(--line);
-    border-radius: .7rem;
-    background: #fbfcf9;
-}
-
-.diagnosis-selected h2 {
-    margin: 0 0 .6rem;
-    color: var(--forest);
-    font-size: .95rem;
-    font-weight: 750;
-}
-
-.diagnosis-selected__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .45rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.diagnosis-selected__list li {
-    display: grid;
-    gap: .12rem;
-    padding: .4rem .6rem;
-    border-radius: .5rem;
-    background: #eef3e9;
-    font-size: .78rem;
-}
-
-.diagnosis-selected__list small {
-    color: #68766e;
-    font-size: .68rem;
-}
-
-.watch-chip-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .4rem;
-}
-
-.watch-chip-list a {
-    padding: .3rem .55rem;
-    border-radius: 99px;
-    color: var(--forest);
-    background: #e8efe3;
-    font-size: .73rem;
-    text-decoration: none;
-}
-
-.diagnosis-disclaimer {
-    margin-top: 1.2rem;
-    padding: .8rem 1rem;
-    border-radius: .6rem;
-    color: #6d776e;
-    background: #f5f6ef;
-    font-size: .78rem;
-}
-
-/* ==========================================
-   E. TRANG CHẨN ĐOÁN SÂU BỆNH – bản đang dùng | Dùng cho: public/pests.php, assets/js/diagnosis.js
+   C. TRANG CHẨN ĐOÁN SÂU BỆNH – bản đang dùng | Dùng cho: public/pests.php, assets/js/diagnosis.js
    ========================================== */
 /* Khung trang, tiêu đề và form chọn */
 .diagnosis-picker {
@@ -1527,7 +879,7 @@
 }
 
 /* ==========================================
-   F. MÀN HÌNH ≤ 575px | Dùng cho: public/pests.php
+   D. MÀN HÌNH ≤ 575px | Dùng cho: public/pests.php
    ========================================== */
 @media (max-width: 575.98px) {
 
@@ -1572,15 +924,5 @@
 
     .diagnosis-results-page .pest-grid {
         grid-template-columns: 1fr;
-    }
-
-    /* ⚠ Bảng hỏi chẩn đoán kiểu cũ (khối B): không trang nào dùng (kiểm tra 21/12/2026) */
-    .diagnosis-step-actions {
-        flex-wrap: wrap;
-    }
-
-    .diagnosis-step-actions>* {
-        flex: 1;
-        justify-content: center;
     }
 }

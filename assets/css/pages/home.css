@@ -1,6 +1,19 @@
 /* ==========================================
    TRANG CHỦ | Dùng cho: public/index.php
    ========================================== */
+/* Màu chữ phụ của trang chủ: cùng màu chữ menu ở đầu trang, đủ tương phản để dễ đọc.
+   Chữ nhỏ nhất trên trang chủ là .75rem (12px). */
+:root {
+  --home-muted: #4d6055;
+}
+/* Nhãn mục: đậm và lớn hơn nhãn .eyebrow chung, chỉ áp dụng cho trang chủ */
+.hero-copy .eyebrow,
+.stage-section .eyebrow,
+.topic-section .eyebrow {
+  color: var(--home-muted);
+  font-size: .75rem;
+}
+
 /* Phần giới thiệu nổi bật – nội dung chữ */
 .home-hero {
   min-height: 395px;
@@ -31,7 +44,7 @@
 }
 .hero-copy > p {
   max-width: 540px;
-  color: #65736a;
+  color: var(--home-muted);
   font-size: 1.02rem;
   margin-bottom: 1.4rem;
 }
@@ -107,7 +120,7 @@
   flex-wrap: wrap;
   align-items: center;
   margin-top: .8rem;
-  color: #77847b;
+  color: var(--home-muted);
   font-size: .78rem;
 }
 .search-suggestions a {
@@ -211,8 +224,8 @@
   box-shadow: 0 8px 24px #263e2b12;
 }
 .art-caption > span {
-  color: #df7054;
-  font-size: .72rem;
+  color: var(--tomato);
+  font-size: .75rem;
   font-weight: 800;
 }
 .art-caption b,
@@ -223,8 +236,8 @@
   font-size: .85rem;
 }
 .art-caption small {
-  color: #89948a;
-  font-size: .68rem;
+  color: var(--home-muted);
+  font-size: .75rem;
 }
 
 /* Thẻ tính năng */
@@ -272,8 +285,8 @@
 }
 .feature-index {
   margin-top: 1.05rem;
-  color: #879287;
-  font-size: .63rem;
+  color: var(--home-muted);
+  font-size: .75rem;
   font-weight: 800;
   letter-spacing: .12em;
 }
@@ -284,7 +297,7 @@
 }
 .feature-card p {
   margin: 0 0 .8rem;
-  color: #738077;
+  color: var(--home-muted);
   font-size: .85rem;
   line-height: 1.5;
 }
@@ -306,7 +319,7 @@
 }
 .stage-progress-summary {
   margin: .45rem 0 0;
-  color: #6e7b72;
+  color: var(--home-muted);
   font-size: .82rem;
 }
 /* Dải các bước; cuộn ngang khi không đủ chỗ */
@@ -362,9 +375,9 @@
   margin-top: -.95rem;
   border: 3px solid #fff;
   border-radius: 50%;
-  color: #98a595;
+  color: var(--home-muted);
   background: #e8eee5;
-  font-size: .68rem;
+  font-size: .75rem;
   font-weight: 800;
 }
 .stage-name {
@@ -375,8 +388,8 @@
 }
 .stage-count {
   margin-top: auto;
-  color: #8b968d;
-  font-size: .72rem;
+  color: var(--home-muted);
+  font-size: .75rem;
 }
 
 /* Banner chẩn đoán */
@@ -391,6 +404,7 @@
 }
 .diagnose-intro .eyebrow {
   color: #c4d6c0;
+  font-size: .75rem;
 }
 .diagnose-intro h2 {
   margin: 1rem 0 .6rem;
@@ -422,7 +436,7 @@
   justify-content: space-between;
   gap: 1rem;
   color: #c3d3c2;
-  font-size: .65rem;
+  font-size: .75rem;
   font-weight: 750;
   letter-spacing: .08em;
 }
@@ -453,7 +467,7 @@
   border-radius: 50%;
   color: #dce9d2;
   background: #ffffff1c;
-  font-size: .65rem;
+  font-size: .75rem;
 }
 /* Các nút triệu chứng bo tròn, bấm để tra cứu */
 .symptom-chips {
@@ -524,8 +538,8 @@
   color: var(--forest);
 }
 .topic-no {
-  color: #99a698;
-  font-size: .66rem;
+  color: var(--home-muted);
+  font-size: .75rem;
   font-weight: 800;
 }
 .topic-title {
@@ -538,8 +552,36 @@
   display: flex;
   justify-content: space-between;
   margin-top: auto;
-  color: #89958c;
-  font-size: .7rem;
+  color: var(--home-muted);
+  font-size: .75rem;
+}
+
+/* Viền khi dùng bàn phím (phím Tab): vòng xanh rêu giống đầu trang,
+   thêm vạch xanh đậm bên trong để thấy rõ trên cả nền sáng và nền tối */
+.hero-actions a:focus-visible,
+.hero-search button:focus-visible,
+.search-suggestions a:focus-visible,
+.feature-card:focus-visible,
+.stage-section .text-link:focus-visible,
+.diagnose-intro .btn-forest:focus-visible,
+.symptom-chips a:focus-visible,
+.symptom-foot a:focus-visible,
+.topic-section .text-link:focus-visible {
+  outline: 3px solid var(--moss);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--forest);
+}
+/* Hai khung này cắt phần tràn ra ngoài, nên viền phải nằm bên trong */
+.stage-step:focus-visible,
+.topic-card:focus-visible {
+  outline: 3px solid var(--moss);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px var(--forest);
+}
+/* Ô tìm kiếm: viền bao quanh cả khung khi đang nhập, vì ô nhập bên trong không có viền riêng */
+.hero-search:has(input:focus) {
+  border-color: var(--forest-2);
+  outline: 2px solid var(--moss);
 }
 
 /* Điện thoại – luôn để ở cuối file */

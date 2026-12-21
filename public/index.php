@@ -124,7 +124,8 @@ if ($homeCurrentStageIndex !== null) {
 ?>
       <?php if (!$homeUser) :
 ?>
-        <div class="stage-step">
+        <a class="stage-step" href="<?= url('public/posts.php?stage=' . (int) $stage['id'])
+?>">
           <span class="stage-number"><?= str_pad((string)($i + 1),
     2,
     '0',
@@ -135,7 +136,7 @@ if ($homeCurrentStageIndex !== null) {
 ?></span>
           <span class="stage-count"><?= (int) $stage['post_count']
 ?> bài hướng dẫn</span>
-        </div>
+        </a>
       <?php elseif ($homeCurrentPlan) :
 ?>
         <a
@@ -211,7 +212,7 @@ if ($homeCurrentStageIndex !== null) {
   </div>
 </section>
 
-<section class="mb-5">
+<section class="topic-section mb-5">
   <div class="section-heading"><div><span class="eyebrow">KIẾN THỨC ĐỂ BẮT ĐẦU</span><h2>Khám phá theo chủ đề</h2></div><a class="text-link" href="<?= url('public/posts.php')
 ?>">Tất cả bài viết <b>→</b></a></div>
   <div class="topic-grid">

@@ -51,7 +51,7 @@ require __DIR__ . '/../includes/header.php';
     </div>
     <form action="<?= url('public/search.php')
 ?>" method="get" class="hero-search">
-      <span aria-hidden="true">⌕</span>
+      <span aria-hidden="true"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
       <input type="search" name="q" aria-label="Tìm kiếm kiến thức" placeholder="Bạn muốn tìm hiểu điều gì? Ví dụ: lá vàng, tỉa cành…">
       <button type="submit">Tìm kiếm <span aria-hidden="true">→</span></button>
     </form>
@@ -74,17 +74,17 @@ require __DIR__ . '/../includes/header.php';
 <section class="feature-grid mb-5" aria-label="Chức năng chính">
   <a class="feature-card feature-guide" href="<?= url('public/posts.php')
 ?>">
-    <span class="feature-icon">✳</span><span class="feature-index">01 / CẨM NANG</span>
+    <span class="feature-icon"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14"/></svg></span><span class="feature-index">01 / CẨM NANG</span>
     <h2>Hướng dẫn canh tác</h2><p>Gieo ươm, tưới nước, dinh dưỡng, tỉa cành và thu hoạch.</p><span class="feature-link">Khám phá bài viết</span>
   </a>
   <a class="feature-card feature-diagnose" href="<?= url('public/pests.php')
 ?>">
-    <span class="feature-icon">⌕</span><span class="feature-index">02 / CHẨN ĐOÁN</span>
+    <span class="feature-icon"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span class="feature-index">02 / CHẨN ĐOÁN</span>
     <h2>Tra cứu sâu bệnh</h2><p>Đối chiếu dấu hiệu trên lá, thân, hoa, quả và rễ.</p><span class="feature-link">Tìm theo triệu chứng</span>
   </a>
   <a class="feature-card feature-calendar" href="<?= url('public/calendar.php')
 ?>">
-    <span class="feature-icon">▦</span><span class="feature-index">03 / THEO DÕI</span>
+    <span class="feature-icon"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="feature-index">03 / THEO DÕI</span>
     <h2>Khu vườn của bạn</h2><p>Đăng nhập để lưu vụ, theo dõi sâu bệnh và xem gợi ý theo giống cùng lịch sử khu vườn.</p><span class="feature-link">Mở lịch cá nhân</span>
   </a>
 </section>

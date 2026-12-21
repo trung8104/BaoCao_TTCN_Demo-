@@ -5,6 +5,7 @@
    Chữ nhỏ nhất trên trang chủ là .75rem (12px). */
 :root {
   --home-muted: #4d6055;
+  --home-accent: #cf503a;             /* đỏ cà chua, trùng với gạch chân menu; chỉ để trang trí, không dùng cho chữ nhỏ */
   --home-speed: 200ms;                /* tốc độ chung của hiệu ứng rê chuột, bằng đầu trang */
 }
 /* Nhãn mục: đậm và lớn hơn nhãn .eyebrow chung, chỉ áp dụng cho trang chủ */
@@ -13,6 +14,21 @@
 .topic-section .eyebrow {
   color: var(--home-muted);
   font-size: .75rem;
+}
+
+/* Biểu tượng SVG: nét vẽ lấy theo màu chữ của khung chứa */
+.home-icon {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hero-copy .eyebrow-dot {
+  background: var(--home-accent);
 }
 
 /* Phần giới thiệu nổi bật – nội dung chữ */
@@ -515,29 +531,29 @@
   text-decoration: none;
 }
 
-/* Lưới chủ đề */
+/* Thẻ chủ đề: tối đa 4 thẻ một hàng; các thẻ ở hàng cuối tự giãn ra nên không còn ô trống,
+   dù thêm hay bớt chủ đề trong khu quản trị */
 .topic-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-  border-radius: .75rem;
-  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 .topic-card {
+  flex: 1 1 max(13rem, calc((100% - 3rem) / 4));   /* 3rem = 3 khoảng cách giữa 4 thẻ */
   min-height: 116px;
   display: flex;
   flex-direction: column;
   padding: .9rem 1rem;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: .9rem;
   color: var(--ink);
   text-decoration: none;
-  transition: background-color var(--home-speed) ease;
+  transition: background-color var(--home-speed) ease, transform var(--home-speed) ease, box-shadow var(--home-speed) ease;
 }
 .topic-card:hover {
   background: var(--paper);
   color: var(--forest);
+  box-shadow: 0 12px 28px #203b2912;
 }
 .topic-no {
   color: var(--home-muted);
@@ -586,7 +602,8 @@
 }
 /* Chỉ di chuyển khi có chuột và người dùng không tắt hiệu ứng chuyển động */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .feature-card:hover {
+  .feature-card:hover,
+  .topic-card:hover {
     transform: translateY(-3px);
   }
   .hero-actions .btn-forest:hover:not(:active),
@@ -619,14 +636,14 @@
 .diagnose-intro .btn-forest:focus-visible,
 .symptom-chips a:focus-visible,
 .symptom-foot a:focus-visible,
+.topic-card:focus-visible,
 .topic-section .text-link:focus-visible {
   outline: 3px solid var(--moss);
   outline-offset: 2px;
   box-shadow: 0 0 0 2px var(--forest);
 }
-/* Hai khung này cắt phần tràn ra ngoài, nên viền phải nằm bên trong */
-.stage-step:focus-visible,
-.topic-card:focus-visible {
+/* Dải giai đoạn cắt phần tràn ra ngoài, nên viền phải nằm bên trong */
+.stage-step:focus-visible {
   outline: 3px solid var(--moss);
   outline-offset: -3px;
   box-shadow: inset 0 0 0 5px var(--forest);
@@ -718,6 +735,9 @@
 
   /* Lưới chủ đề */
   .topic-grid {
-    grid-template-columns: repeat(2,1fr);
+    gap: .7rem;
+  }
+  .topic-card {
+    flex-basis: calc((100% - .7rem) / 2);   /* 2 thẻ một hàng */
   }
 }

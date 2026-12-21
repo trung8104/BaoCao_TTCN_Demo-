@@ -48,7 +48,7 @@ require __DIR__ . '/../includes/admin_header.php';
       <div class="mb-3"><label class="form-label" for="em">Email</label><input class="form-control" id="em" type="email" name="email"></div>
       <div class="mb-3"><label class="form-label" for="pw">Mật khẩu * (tối thiểu 8 ký tự)</label><input class="form-control" id="pw" type="password" name="password" minlength="8" required></div>
       <div class="mb-3"><label class="form-label" for="rl">Vai trò</label><select class="form-select" id="rl" name="role_id">
-        <?php foreach ($roles as $r): ?><option value="<?= (int)$r['id'] ?>" <?= $r['name'] === 'editor' ? 'selected' : '' ?>><?= e($r['name']) ?></option><?php endforeach; ?></select></div>
+        <?php foreach ($roles as $r): ?><option value="<?= (int)$r['id'] ?>" <?= $r['name'] === 'farmer' ? 'selected' : '' ?>><?= e($r['name']) ?></option><?php endforeach; ?></select></div>
       <button class="btn btn-danger">Tạo tài khoản</button>
     </form></div></div></div>
   <div class="col-lg-8"><div class="table-responsive card"><table class="table table-admin mb-0">

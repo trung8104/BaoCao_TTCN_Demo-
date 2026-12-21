@@ -176,11 +176,6 @@ ON DUPLICATE KEY UPDATE
   is_active = 1;
 
 -- Dữ liệu danh mục nền. INSERT IGNORE tránh tạo bản ghi trùng khi nhập lại.
--- Xóa vai trò biên tập viên cũ nếu không còn tài khoản nào sử dụng.
-DELETE r FROM roles r
-LEFT JOIN users u ON u.role_id=r.id
-WHERE r.name='editor' AND u.id IS NULL;
-
 INSERT IGNORE INTO categories (name, slug, sort_order) VALUES
   ('Giới thiệu cây cà chua và các giống phổ biến', 'gioi-thieu-giong', 1),
   ('Chuẩn bị đất và làm đất', 'chuan-bi-dat', 2),

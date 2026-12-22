@@ -17,12 +17,12 @@
 (function () {
     "use strict";
 
-    var form = document.querySelector(".auth-form");
+    const form = document.querySelector(".auth-form");
     if (!form) return;
 
     // Quy tắc của từng ô, theo id. Trả về câu báo lỗi, hoặc "" nếu ô hợp lệ.
     // Giữ cùng quy tắc với máy chủ (public/register.php) để hai bên báo giống nhau.
-    var rules = {
+    const rules = {
         // Đăng nhập: chỉ kiểm tra không để trống (máy chủ không giới hạn độ dài khi đăng nhập)
         "login-username": function (value) {
             return value.trim() === "" ? "Tên đăng nhập không được bỏ trống." : "";
@@ -36,7 +36,7 @@
             return value.trim() === "" ? "Tên hiển thị không được bỏ trống." : "";
         },
         "register-username": function (value) {
-            var name = value.trim();
+            const name = value.trim();
             if (name === "") return "Tên đăng nhập không được bỏ trống.";
             if (!/^[A-Za-z0-9_.]{3,50}$/.test(name)) {
                 return "Tên đăng nhập cần 3–50 ký tự: chữ không dấu, số, dấu chấm hoặc gạch dưới.";
@@ -44,7 +44,7 @@
             return "";
         },
         "register-email": function (value) {
-            var email = value.trim();
+            const email = value.trim();
             // Email không bắt buộc: để trống là hợp lệ
             // Dạng "ten@mien.vn": có @, phần sau @ có ít nhất một dấu chấm, không có hai dấu chấm liền nhau
             if (email !== "" && !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(email)) return "Email chưa đúng định dạng.";
@@ -56,7 +56,7 @@
             return "";
         },
         "register-password-confirm": function (value) {
-            var password = document.getElementById("register-password");
+            const password = document.getElementById("register-password");
             if (value === "") return "Mật khẩu nhập lại không được bỏ trống.";
             if (password && value !== password.value) return "Mật khẩu nhập lại chưa khớp.";
             return "";
@@ -64,7 +64,7 @@
     };
 
     // Danh sách các ô trong form này có quy tắc
-    var inputs = Array.prototype.filter.call(form.elements, function (el) {
+    const inputs = Array.prototype.filter.call(form.elements, function (el) {
         return Object.prototype.hasOwnProperty.call(rules, el.id);
     });
 
@@ -74,22 +74,22 @@
     // Tạo sẵn một khung báo lỗi (role="alert") ngay dưới mỗi ô.
     // Khung luôn có trong trang nhưng rỗng; khi thêm câu báo lỗi vào, trình đọc màn hình sẽ đọc lên.
     inputs.forEach(function (input) {
-        var box = document.createElement("div");
+        const box = document.createElement("div");
         box.className = "auth-error";
         box.id = input.id + "-error";
         box.setAttribute("role", "alert");
-        var wrap = input.closest(".auth-input") || input;
+        const wrap = input.closest(".auth-input") || input;
         wrap.insertAdjacentElement("afterend", box);
 
         // Nối id khung lỗi vào aria-describedby (giữ id gợi ý đã có, ví dụ "...-hint")
-        var described = input.getAttribute("aria-describedby");
+        const described = input.getAttribute("aria-describedby");
         input.setAttribute("aria-describedby", (described ? described + " " : "") + box.id);
     });
 
     // Hiện hoặc xóa lỗi của một ô. Trả về true nếu ô hợp lệ.
     function check(input) {
-        var message = rules[input.id](input.value);
-        var box = document.getElementById(input.id + "-error");
+        const message = rules[input.id](input.value);
+        const box = document.getElementById(input.id + "-error");
 
         if (message === "") {
             input.removeAttribute("aria-invalid");
@@ -99,9 +99,9 @@
 
         input.setAttribute("aria-invalid", "true");
         // Chỉ thay nội dung khi câu báo lỗi đổi, để trình đọc màn hình không đọc lặp lại mỗi lần gõ
-        var current = box.querySelector(".auth-error__msg");
+        const current = box.querySelector(".auth-error__msg");
         if (!current || current.textContent !== message) {
-            var p = document.createElement("p");
+            const p = document.createElement("p");
             p.className = "auth-error__msg";
             p.textContent = message;
             box.replaceChildren(p);
@@ -110,7 +110,7 @@
     }
 
     inputs.forEach(function (input) {
-        var edited = false; // người dùng đã gõ vào ô này chưa
+        let edited = false; // người dùng đã gõ vào ô này chưa
 
         input.addEventListener("input", function () {
             edited = true;
@@ -119,7 +119,7 @@
 
             // Đổi mật khẩu thì kiểm tra lại ô "Nhập lại mật khẩu" (nếu ô đó đã có chữ)
             if (input.id === "register-password") {
-                var confirm = document.getElementById("register-password-confirm");
+                const confirm = document.getElementById("register-password-confirm");
                 if (confirm && confirm.value !== "") check(confirm);
             }
         });
@@ -133,7 +133,7 @@
     // ---------- Nút hiện / ẩn mật khẩu (biểu tượng con mắt) ----------
     // Tạo bằng JavaScript nên khi tắt JavaScript sẽ không có nút bấm mà không chạy.
     // Tên nút luôn là "Hiện mật khẩu"; aria-pressed cho trình đọc màn hình biết đang bật hay tắt.
-    var eyes = []; // các cặp { input, button } để ẩn lại mật khẩu trước khi gửi form
+    const eyes = []; // các cặp { input, button } để ẩn lại mật khẩu trước khi gửi form
 
     function setVisible(eye, visible) {
         eye.input.type = visible ? "text" : "password";
@@ -142,16 +142,16 @@
     }
 
     Array.prototype.forEach.call(form.querySelectorAll('input[type="password"]'), function (input) {
-        var wrap = input.closest(".auth-input");
+        const wrap = input.closest(".auth-input");
         if (!wrap) return;
 
-        var button = document.createElement("button");
+        const button = document.createElement("button");
         button.type = "button"; // "button" để bấm vào không gửi form
         button.className = "auth-eye";
         button.setAttribute("aria-label", "Hiện mật khẩu");
         button.setAttribute("aria-controls", input.id);
 
-        var eye = { input: input, button: button };
+        const eye = { input: input, button: button };
         setVisible(eye, false);
         button.addEventListener("click", function () {
             setVisible(eye, input.type === "password");
@@ -163,7 +163,7 @@
     });
 
     form.addEventListener("submit", function (event) {
-        var firstInvalid = null;
+        let firstInvalid = null;
         inputs.forEach(function (input) {
             if (!check(input) && !firstInvalid) firstInvalid = input;
         });

@@ -106,13 +106,13 @@ $registerUrl = url('public/register.php?return=' . rawurlencode($returnType) . '
 require __DIR__ . '/../includes/header.php';
 ?>
 <section class="account-page">
-  <span class="eyebrow">KHU VƯỜN CỦA BẠN</span>
-  <h1>Tài khoản người trồng</h1>
-  <p class="account-lead">Đăng nhập để sử dụng các chức năng.</p>
-
-  <?php if ($error !== ''): ?><div class="alert alert-danger" role="alert"><?= e($error) ?></div><?php endif; ?>
-
   <?php if ($user): ?>
+    <span class="eyebrow">KHU VƯỜN CỦA BẠN</span>
+    <h1>Tài khoản người trồng</h1>
+    <p class="account-lead">Đăng nhập để sử dụng các chức năng.</p>
+
+    <?php if ($error !== ''): ?><div class="alert alert-danger" role="alert"><?= e($error) ?></div><?php endif; ?>
+
     <div class="account-profile-layout">
       <section class="account-card account-profile-summary">
         <div class="account-avatar">
@@ -158,15 +158,31 @@ require __DIR__ . '/../includes/header.php';
       </section>
     </div>
   <?php else: ?>
-    <div class="account-card account-login-card">
-      <h2>Đăng nhập</h2>
-      <form method="post" autocomplete="on">
-        <?= csrf_field() ?><input type="hidden" name="action" value="login"><input type="hidden" name="return" value="<?= e($returnType) ?>"><input type="hidden" name="return_slug" value="<?= e($returnSlug) ?>">
-        <div class="mb-3"><label class="form-label" for="login-username">Tên đăng nhập</label><input class="form-control" id="login-username" name="username" required autocomplete="username" value="<?= e($postedUsername) ?>"></div>
-        <div class="mb-3"><label class="form-label" for="login-password">Mật khẩu</label><input class="form-control" id="login-password" type="password" name="password" required autocomplete="current-password"></div>
-        <button class="btn-forest" type="submit">Vào khu vườn <b>→</b></button>
-      </form>
-      <p class="account-register-prompt">Chưa có tài khoản? <a href="<?= e($registerUrl) ?>">Đăng ký</a></p>
+    <!-- Khung đăng nhập: ảnh minh họa bên trái + thẻ form bên phải (CSS: mục .auth-* trong pages/account.css) -->
+    <div class="auth-shell">
+      <div class="auth-panel">
+        <img src="<?= e(url('assets/img/Tomato_tree.png')) ?>" alt="" width="864" height="1152" loading="lazy">
+      </div>
+      <div class="account-card account-login-card auth-card">
+        <!-- Nút chuyển Đăng nhập / Đăng ký: hai liên kết thường, không cần JavaScript -->
+        <nav class="auth-switch" id="auth-switch" data-active="login" aria-label="Chọn đăng nhập hoặc đăng ký">
+          <a class="auth-switch__link" href="<?= e(url('public/account.php?return=' . rawurlencode($returnType) . '&slug=' . rawurlencode($returnSlug))) ?>" aria-current="page">Đăng nhập</a>
+          <a class="auth-switch__link" href="<?= e($registerUrl) ?>#auth-switch">Đăng ký</a>
+        </nav>
+        <span class="eyebrow">KHU VƯỜN CỦA BẠN</span>
+        <h1 class="auth-title">Chào mừng bạn trở lại vườn</h1>
+        <p class="account-lead auth-lead">Đăng nhập để mở lịch canh tác, ghi nhận tình trạng cây và trò chuyện với cộng đồng.</p>
+
+        <?php if ($error !== ''): ?><div class="alert alert-danger" role="alert"><?= e($error) ?></div><?php endif; ?>
+
+        <form method="post" autocomplete="on">
+          <?= csrf_field() ?><input type="hidden" name="action" value="login"><input type="hidden" name="return" value="<?= e($returnType) ?>"><input type="hidden" name="return_slug" value="<?= e($returnSlug) ?>">
+          <div class="mb-3 auth-field"><label class="form-label auth-label" for="login-username">Tên đăng nhập</label><input class="form-control auth-control" id="login-username" name="username" required autocomplete="username" value="<?= e($postedUsername) ?>"></div>
+          <div class="mb-3 auth-field"><label class="form-label auth-label" for="login-password">Mật khẩu</label><input class="form-control auth-control" id="login-password" type="password" name="password" required autocomplete="current-password"></div>
+          <button class="btn-forest auth-submit" type="submit">Vào khu vườn <b>→</b></button>
+        </form>
+        <p class="account-register-prompt auth-foot">Chưa có tài khoản? <a href="<?= e($registerUrl) ?>#auth-switch">Đăng ký</a></p>
+      </div>
     </div>
   <?php endif; ?>
 </section>

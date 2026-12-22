@@ -223,6 +223,185 @@
     margin-top: .75rem;
 }
 
+/* ==========================================
+   ĐĂNG NHẬP / ĐĂNG KÝ (.auth-*) | Dùng cho: public/account.php (khi chưa đăng nhập), public/register.php
+   Mọi class mới đều bắt đầu bằng "auth-" để không ảnh hưởng trang khác.
+   Khu quản trị (admin/login.php) không nạp file này nên không bị đổi.
+   ========================================== */
+/* Khung ngoài: ảnh minh họa bên trái + thẻ form bên phải, bo góc chung như một tấm thẻ lớn */
+.auth-shell {
+    /* Biến riêng của khu đăng nhập: cùng giá trị với biến của đầu trang (style.css mục 3) */
+    --auth-soft: #eef4e6;       /* xanh lá rất nhạt, giống --header-soft */
+    --auth-speed: 250ms;        /* tốc độ hiệu ứng của nút chuyển */
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    max-width: 960px;
+    margin: 0 auto;
+    overflow: hidden;           /* để ảnh bên trái bo góc theo khung */
+    border: 1px solid var(--line);
+    border-radius: 1.1rem;
+    background: #fff;
+    box-shadow: 0 18px 45px rgba(39, 75, 48, .08);
+}
+
+/* Cột ảnh minh họa (chỉ để trang trí, alt rỗng) */
+.auth-panel {
+    display: grid;
+    place-items: center;
+    padding: 2rem 1.5rem;
+    border-right: 1px solid var(--line);
+    background: var(--paper);
+}
+
+.auth-panel img {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    mix-blend-mode: multiply;   /* nền trắng của ảnh hòa vào màu nền --paper */
+}
+
+/* Thẻ form: bỏ viền, bóng và khoảng cách riêng của .account-card vì khung ngoài đã có */
+.auth-shell .auth-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: none;
+    margin: 0;
+    padding: 2.5rem;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Tiêu đề trong thẻ (mỗi form một tiêu đề riêng) */
+.auth-title {
+    margin: .4rem 0 .4rem;
+    color: var(--ink);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 750;
+    letter-spacing: -.03em;
+}
+
+.auth-lead {
+    margin-bottom: 1.4rem;
+}
+
+/* Nút chuyển Đăng nhập / Đăng ký dạng viên thuốc, đặt trên cùng của thẻ */
+.auth-switch {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 20rem;
+    margin: 0 auto 1.6rem;
+    padding: .3rem;
+    border-radius: 999px;
+    background: var(--panel);
+    /* Khi vào trang bằng liên kết có #auth-switch, trình duyệt sẽ cuộn tới nút này.
+       Khoảng cách lớn này giữ trang đứng yên ở trên cùng (không bị nhảy xuống). */
+    scroll-margin-top: 12rem;
+}
+
+/* Viên thuốc màu xanh nằm sau mục đang chọn */
+.auth-switch::before {
+    content: "";
+    position: absolute;
+    top: .3rem;
+    bottom: .3rem;
+    left: .3rem;
+    width: calc(50% - .3rem);
+    border-radius: 999px;
+    background: var(--forest);
+    box-shadow: 0 4px 12px rgba(23, 79, 58, .25);
+}
+
+.auth-switch[data-active="register"]::before {
+    transform: translateX(100%);
+}
+
+/* Hai mục chữ, nằm trên viên thuốc */
+.auth-switch__link {
+    position: relative;
+    z-index: 1;
+    display: block;
+    padding: .55rem 1rem;
+    border-radius: 999px;
+    color: var(--ink);
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.auth-switch__link[aria-current="page"] {
+    color: #fff;
+}
+
+/* Hiệu ứng trượt: chỉ chạy khi vừa bấm chuyển từ trang kia sang (địa chỉ có #auth-switch).
+   Viên thuốc trượt từ mục cũ sang mục mới, màu chữ đổi theo. Tắt nếu người dùng giảm chuyển động. */
+@media (prefers-reduced-motion: no-preference) {
+    .auth-switch:target[data-active="login"]::before {
+        animation: auth-pill-to-login var(--auth-speed) ease-out;
+    }
+
+    .auth-switch:target[data-active="register"]::before {
+        animation: auth-pill-to-register var(--auth-speed) ease-out;
+    }
+
+    .auth-switch:target .auth-switch__link[aria-current="page"] {
+        animation: auth-text-in var(--auth-speed) ease-out;
+    }
+
+    .auth-switch:target .auth-switch__link:not([aria-current="page"]) {
+        animation: auth-text-out var(--auth-speed) ease-out;
+    }
+}
+
+@keyframes auth-pill-to-login {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes auth-pill-to-register {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes auth-text-in {
+    from {
+        color: var(--ink);
+    }
+}
+
+@keyframes auth-text-out {
+    from {
+        color: #fff;
+    }
+}
+
+/* Máy tính bảng và nhỏ hơn: bỏ cột ảnh, thẻ form thu về 1 cột ở giữa */
+@media (max-width: 991.98px) {
+    .auth-shell {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+    }
+
+    .auth-panel {
+        display: none;
+    }
+}
+
 /* Điện thoại – luôn để ở cuối file */
 @media (max-width: 767.98px) {
 
@@ -242,5 +421,14 @@
     .account-avatar-editor {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    /* Đăng nhập / đăng ký: thẻ gọn hơn, nút chuyển trải hết chiều ngang */
+    .auth-shell .auth-card {
+        padding: 1.5rem 1.1rem;
+    }
+
+    .auth-switch {
+        max-width: none;
     }
 }

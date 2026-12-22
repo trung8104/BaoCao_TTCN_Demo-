@@ -232,7 +232,12 @@
 .auth-shell {
     /* Biến riêng của khu đăng nhập: cùng giá trị với biến của đầu trang (style.css mục 3) */
     --auth-soft: #eef4e6;       /* xanh lá rất nhạt, giống --header-soft */
+    --auth-press: #113c2c;      /* xanh đậm hơn lúc đang bấm nút, giống --header-main-press */
     --auth-speed: 250ms;        /* tốc độ hiệu ứng của nút chuyển */
+    --auth-fade: 200ms;         /* tốc độ đổi màu khi rê chuột / bấm vào ô nhập, giống --header-speed */
+    /* Màu riêng để chữ đủ đọc (độ tương phản đo trên nền trắng) */
+    --auth-muted: #536257;      /* chữ phụ: 6.5:1 (màu cũ #718078 chỉ 4.1:1, chưa đạt 4.5:1) */
+    --auth-border: #7f8f83;     /* viền ô nhập: 3.4:1, đủ 3:1 để nhìn rõ khung ô */
 
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -329,9 +334,11 @@
     padding: .55rem 1rem;
     border-radius: 999px;
     color: var(--ink);
+    font-size: 1rem;
     font-weight: 700;
     text-align: center;
     text-decoration: none;
+    transition: background-color var(--auth-fade) ease, color var(--auth-fade) ease, box-shadow var(--auth-fade) ease;
 }
 
 .auth-switch__link[aria-current="page"] {
@@ -387,6 +394,193 @@
 @keyframes auth-text-out {
     from {
         color: #fff;
+    }
+}
+
+/* Nút chuyển: mục chưa chọn sáng lên khi rê chuột (đổi màu dần, không di chuyển) */
+.auth-switch__link:not([aria-current="page"]):hover {
+    color: var(--forest);
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(39, 75, 48, .12);
+}
+
+/* --- Chữ trong thẻ: to và đậm hơn, đủ độ tương phản --- */
+.auth-card .eyebrow {
+    color: var(--auth-muted);   /* màu chung của .eyebrow chỉ đạt 4.1:1 */
+}
+
+.auth-card .auth-lead {
+    color: var(--auth-muted);
+    font-size: 1rem;
+}
+
+.auth-card .auth-label {
+    margin-bottom: .4rem;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Nhãn nhỏ "không bắt buộc" cạnh chữ Email */
+.auth-optional {
+    display: inline-block;
+    margin-left: .35rem;
+    padding: .05rem .5rem;
+    border-radius: 999px;
+    color: var(--forest);
+    background: var(--auth-soft);
+    font-size: .75rem;
+    font-weight: 700;
+    vertical-align: middle;
+}
+
+/* --- Ô nhập: nền xám xanh nhạt, viền rõ, biểu tượng nhỏ bên trái --- */
+.auth-input {
+    position: relative;
+    color: var(--auth-muted);   /* màu của biểu tượng (dùng currentColor bên dưới) */
+    transition: color var(--auth-fade) ease;
+}
+
+/* Biểu tượng vẽ bằng mặt nạ SVG: tô bằng màu chữ của .auth-input nên đổi màu được khi nhập */
+.auth-input::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: .95rem;
+    z-index: 1;                 /* nằm trên nền của ô nhập */
+    width: 1.15rem;
+    height: 1.15rem;
+    transform: translateY(-50%);
+    background-color: currentColor;
+    -webkit-mask: var(--auth-icon) center / contain no-repeat;
+    mask: var(--auth-icon) center / contain no-repeat;
+    pointer-events: none;       /* bấm vào biểu tượng vẫn bấm trúng ô nhập */
+}
+
+/* Từng loại biểu tượng: người, @, phong thư, ổ khóa */
+.auth-input--user {
+    --auth-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 20c0-4 3.6-6 8-6s8 2 8 6'/%3E%3C/svg%3E");
+}
+
+.auth-input--at {
+    --auth-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8'/%3E%3C/svg%3E");
+}
+
+.auth-input--mail {
+    --auth-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E");
+}
+
+.auth-input--lock {
+    --auth-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
+}
+
+/* Đang nhập vào ô: biểu tượng chuyển sang xanh đậm */
+.auth-input:focus-within {
+    color: var(--forest);
+}
+
+.auth-card .auth-control {
+    min-height: 3.1rem;
+    padding: .7rem 1rem .7rem 2.8rem;   /* chừa chỗ bên trái cho biểu tượng */
+    border: 1.5px solid var(--auth-border);
+    border-radius: .7rem;
+    color: var(--ink);
+    background-color: var(--panel);
+    font-size: 1.05rem;
+    font-weight: 600;
+    transition: border-color var(--auth-fade) ease, background-color var(--auth-fade) ease, box-shadow var(--auth-fade) ease;
+}
+
+.auth-card .auth-control:hover {
+    border-color: var(--forest-2);
+}
+
+/* Đang nhập: nền trắng, viền xanh đậm + vòng xanh rêu nhạt (thay vòng xanh dương mặc định của Bootstrap) */
+.auth-card .auth-control:focus {
+    border-color: var(--forest);
+    outline: 0;
+    background-color: #fff;
+    box-shadow: 0 0 0 .25rem rgba(166, 190, 131, .55);
+}
+
+/* --- Nút chính: rộng hết thẻ, chữ to, xanh đậm như nút ở đầu trang ---
+   Viết ".btn-forest.auth-submit" để thắng quy tắc ".account-card .btn-forest" trong pages/calendar.css (nạp sau file này) */
+.auth-card .btn-forest.auth-submit {
+    width: 100%;
+    min-height: 3.2rem;
+    margin-top: .5rem;
+    gap: .6rem;
+    border-radius: .7rem;
+    color: #fff;
+    background: var(--forest);
+    box-shadow: 0 6px 16px rgba(23, 79, 58, .2);
+    font-size: 1.05rem;
+    font-weight: 750;
+    transition: background-color var(--auth-fade) ease, transform var(--auth-fade) ease, box-shadow var(--auth-fade) ease;
+}
+
+.auth-card .btn-forest.auth-submit:hover {
+    color: #fff;
+    background: var(--forest-2);
+    box-shadow: 0 8px 20px rgba(23, 79, 58, .26);
+}
+
+.auth-card .btn-forest.auth-submit:active {
+    background: var(--auth-press);
+    box-shadow: 0 3px 8px rgba(23, 79, 58, .2);
+}
+
+/* Mũi tên trong nút (inline-block thì mới dịch chuyển được) */
+.auth-submit b {
+    display: inline-block;
+    transition: transform var(--auth-fade) ease;
+}
+
+/* Chỉ di chuyển khi có chuột và người dùng không tắt hiệu ứng: nút nhấc lên 1px, mũi tên nhích sang phải (giống trang chủ) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .auth-card .btn-forest.auth-submit:hover:not(:active) {
+        transform: translateY(-1px);
+    }
+
+    .auth-card .btn-forest.auth-submit:hover b {
+        transform: translateX(3px);
+    }
+}
+
+/* --- Dòng mời đăng ký / đăng nhập cuối thẻ --- */
+.auth-card .auth-foot {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top-color: var(--line);
+    color: var(--auth-muted);
+    font-size: .95rem;
+}
+
+.auth-card .auth-foot a {
+    color: var(--forest);
+    text-decoration-thickness: 1px;
+    transition: color var(--auth-fade) ease, text-decoration-thickness var(--auth-fade) ease;
+}
+
+.auth-card .auth-foot a:hover {
+    color: var(--forest-2);
+    text-decoration-thickness: 2px;
+}
+
+/* --- Viền khi dùng bàn phím (phím Tab) ---
+   Dùng viền xanh đậm (9.5:1 trên nền trắng) có khe hở, vì vòng xanh rêu của đầu trang
+   sẽ bị lẫn vào nút và viên thuốc màu xanh đậm */
+.auth-switch__link:focus-visible,
+.auth-card .btn-forest.auth-submit:focus-visible,
+.auth-card .auth-foot a:focus-visible {
+    outline: 3px solid var(--forest);
+    outline-offset: 3px;
+}
+
+/* Người dùng tắt hiệu ứng chuyển động: đổi màu ngay, không chuyển dần */
+@media (prefers-reduced-motion: reduce) {
+    .auth-shell {
+        --auth-fade: 0s;
     }
 }
 

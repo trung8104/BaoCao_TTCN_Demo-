@@ -177,8 +177,8 @@ require __DIR__ . '/../includes/header.php';
 
         <form method="post" autocomplete="on">
           <?= csrf_field() ?><input type="hidden" name="action" value="login"><input type="hidden" name="return" value="<?= e($returnType) ?>"><input type="hidden" name="return_slug" value="<?= e($returnSlug) ?>">
-          <div class="mb-3 auth-field"><label class="form-label auth-label" for="login-username">Tên đăng nhập</label><input class="form-control auth-control" id="login-username" name="username" required autocomplete="username" value="<?= e($postedUsername) ?>"></div>
-          <div class="mb-3 auth-field"><label class="form-label auth-label" for="login-password">Mật khẩu</label><input class="form-control auth-control" id="login-password" type="password" name="password" required autocomplete="current-password"></div>
+          <div class="mb-3 auth-field"><label class="form-label auth-label" for="login-username">Tên đăng nhập</label><div class="auth-input auth-input--user"><input class="form-control auth-control" id="login-username" name="username" required autocomplete="username" value="<?= e($postedUsername) ?>"></div></div>
+          <div class="mb-3 auth-field"><label class="form-label auth-label" for="login-password">Mật khẩu</label><div class="auth-input auth-input--lock"><input class="form-control auth-control" id="login-password" type="password" name="password" required autocomplete="current-password"></div></div>
           <button class="btn-forest auth-submit" type="submit">Vào khu vườn <b>→</b></button>
         </form>
         <p class="account-register-prompt auth-foot">Chưa có tài khoản? <a href="<?= e($registerUrl) ?>#auth-switch">Đăng ký</a></p>

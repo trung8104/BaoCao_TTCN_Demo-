@@ -173,9 +173,9 @@ require __DIR__ . '/../includes/header.php';
         <h1 class="auth-title">Chào mừng bạn trở lại vườn</h1>
         <p class="account-lead auth-lead">Đăng nhập để mở lịch canh tác, ghi nhận tình trạng cây và trò chuyện với cộng đồng.</p>
 
-        <?php if ($error !== ''): ?><div class="alert alert-danger" role="alert"><?= e($error) ?></div><?php endif; ?>
+        <?php if ($error !== ''): ?><div class="alert alert-danger auth-alert" role="alert"><?= e($error) ?></div><?php endif; ?>
 
-        <form method="post" autocomplete="on">
+        <form class="auth-form" method="post" autocomplete="on">
           <?= csrf_field() ?><input type="hidden" name="action" value="login"><input type="hidden" name="return" value="<?= e($returnType) ?>"><input type="hidden" name="return_slug" value="<?= e($returnSlug) ?>">
           <div class="mb-3 auth-field"><label class="form-label auth-label" for="login-username">Tên đăng nhập</label><div class="auth-input auth-input--user"><input class="form-control auth-control" id="login-username" name="username" required autocomplete="username" value="<?= e($postedUsername) ?>"></div></div>
           <div class="mb-3 auth-field"><label class="form-label auth-label" for="login-password">Mật khẩu</label><div class="auth-input auth-input--lock"><input class="form-control auth-control" id="login-password" type="password" name="password" required autocomplete="current-password"></div></div>
@@ -184,6 +184,8 @@ require __DIR__ . '/../includes/header.php';
         <p class="account-register-prompt auth-foot">Chưa có tài khoản? <a href="<?= e($registerUrl) ?>#auth-switch">Đăng ký</a></p>
       </div>
     </div>
+    <!-- Kiểm tra nhanh các ô ngay trên trình duyệt (máy chủ vẫn kiểm tra lại) -->
+    <script defer src="<?= e(url('assets/js/auth.js?v=' . filemtime(__DIR__ . '/../assets/js/auth.js'))) ?>"></script>
   <?php endif; ?>
 </section>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

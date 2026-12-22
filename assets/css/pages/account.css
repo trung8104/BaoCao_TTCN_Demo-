@@ -577,6 +577,123 @@
     outline-offset: 3px;
 }
 
+/* --- Dòng gợi ý dưới ô (ví dụ "Ít nhất 8 ký tự.") --- */
+.auth-card .auth-hint {
+    margin: .4rem 0 0;
+    color: var(--auth-muted);   /* 6.5:1 */
+    font-size: .875rem;
+    line-height: 1.45;
+}
+
+/* ==========================================
+   BÁO LỖI (.auth-*) – ô nhập sai, câu báo lỗi dưới ô, hộp lỗi từ máy chủ
+   Lỗi luôn có biểu tượng + chữ, không chỉ dựa vào màu đỏ.
+   Màu: --tomato cho viền (5.4:1), --tomato-dark trên nền --cream cho chữ (7.4:1).
+   ========================================== */
+/* Biểu tượng chấm than trong vòng tròn, dùng chung cho câu báo lỗi và hộp lỗi */
+.auth-shell {
+    --auth-icon-error: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 7v6'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+}
+
+/* Ô nhập bị lỗi (JavaScript thêm aria-invalid="true"): viền đỏ + quầng đỏ nhạt */
+.auth-card .auth-control[aria-invalid="true"] {
+    border-color: var(--tomato);
+    box-shadow: 0 0 0 .2rem rgba(192, 57, 43, .14);
+}
+
+/* Đang sửa ô bị lỗi: vẫn đỏ, quầng đậm hơn một chút để biết đang ở ô nào */
+.auth-card .auth-control[aria-invalid="true"]:focus {
+    border-color: var(--tomato);
+    box-shadow: 0 0 0 .25rem rgba(192, 57, 43, .24);
+}
+
+/* Biểu tượng bên trái ô cũng chuyển sang đỏ */
+.auth-input:has(.auth-control[aria-invalid="true"]) {
+    color: var(--tomato-dark);
+}
+
+/* Câu báo lỗi ngay dưới ô: nền hồng nhạt, chữ đỏ đậm, biểu tượng chấm than */
+.auth-card .auth-error__msg {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+    margin: .5rem 0 0;
+    padding: .5rem .75rem;
+    border: 1px solid rgba(192, 57, 43, .3);
+    border-radius: .6rem;
+    color: var(--tomato-dark);
+    background: var(--cream);
+    font-size: .92rem;
+    font-weight: 600;
+    line-height: 1.45;
+    animation: auth-error-in var(--auth-fade) ease-out;
+}
+
+.auth-error__msg::before,
+.auth-card .auth-alert::before {
+    content: "";
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: .1rem;
+    background-color: currentColor;
+    -webkit-mask: var(--auth-icon-error) center / contain no-repeat;
+    mask: var(--auth-icon-error) center / contain no-repeat;
+}
+
+/* Câu báo lỗi hiện ra nhẹ nhàng: mờ → rõ, trượt xuống 4px */
+@keyframes auth-error-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+/* Hộp lỗi do máy chủ trả về (biến $error trong PHP), cùng kiểu với câu báo lỗi dưới ô.
+   Viết ".alert.auth-alert" để thắng màu mặc định của .alert-danger (Bootstrap). */
+.auth-card .alert.auth-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    margin-bottom: 1.25rem;
+    padding: .75rem .9rem;
+    border: 1px solid rgba(192, 57, 43, .3);
+    border-left: 4px solid var(--tomato);
+    border-radius: .7rem;
+    color: var(--tomato-dark);
+    background: var(--cream);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.auth-card .auth-alert::before {
+    margin-top: .15rem;
+}
+
+/* Thông báo nhanh (flash) của includes/header.php nằm ngoài thẻ, phía trên khung.
+   Chỉ đổi kiểu trên trang đăng nhập / đăng ký (trang có .auth-shell); trình duyệt cũ không hiểu :has() thì giữ kiểu Bootstrap. */
+main:has(.auth-shell) > div > .alert {
+    max-width: 960px;
+    margin: 0 auto 1rem;
+    border-radius: .7rem;
+    font-weight: 600;
+}
+
+/* Thông báo thường (ví dụ "Đăng nhập để sử dụng các chức năng."): nền xanh lá nhạt, chữ xanh đậm (8.5:1) */
+main:has(.auth-shell) > div > .alert-info {
+    border-color: rgba(23, 79, 58, .2);
+    color: var(--forest);
+    background: #eef4e6;        /* cùng màu với --auth-soft / --header-soft */
+}
+
+/* Thông báo lỗi: cùng màu với hộp lỗi trong thẻ */
+main:has(.auth-shell) > div > .alert-danger {
+    border-color: rgba(192, 57, 43, .3);
+    border-left: 4px solid var(--tomato);
+    color: var(--tomato-dark);
+    background: var(--cream);
+}
+
 /* Người dùng tắt hiệu ứng chuyển động: đổi màu ngay, không chuyển dần */
 @media (prefers-reduced-motion: reduce) {
     .auth-shell {

@@ -63,20 +63,37 @@ $loginUrl = url('public/account.php?return=' . rawurlencode($returnType) . '&slu
 require __DIR__ . '/../includes/header.php';
 ?>
 <section class="account-page">
-  <span class="eyebrow">KHU VƯỜN CỦA BẠN</span>
-  <h1>Tạo tài khoản người trồng</h1>
-  <p class="account-lead">Tạo tài khoản để theo dõi lịch canh tác, ghi nhận tình trạng cây và trao đổi với cộng đồng.</p>
-  <?php if ($error !== ''): ?><div class="alert alert-danger" role="alert"><?= e($error) ?></div><?php endif; ?>
-  <div class="account-card account-register-card">
-    <form method="post" autocomplete="on">
-      <?= csrf_field() ?><input type="hidden" name="return" value="<?= e($returnType) ?>"><input type="hidden" name="return_slug" value="<?= e($returnSlug) ?>">
-      <div class="mb-3"><label class="form-label" for="register-name">Tên hiển thị</label><input class="form-control" id="register-name" name="full_name" maxlength="100" required autocomplete="name" value="<?= e($postedFullName) ?>"></div>
-      <div class="mb-3"><label class="form-label" for="register-username">Tên đăng nhập</label><input class="form-control" id="register-username" name="username" minlength="3" maxlength="50" required autocomplete="username" value="<?= e($postedUsername) ?>"></div>
-      <div class="mb-3"><label class="form-label" for="register-email">Email (không bắt buộc)</label><input class="form-control" id="register-email" type="email" name="email" maxlength="120" autocomplete="email" value="<?= e($postedEmail) ?>"></div>
-      <div class="mb-3"><label class="form-label" for="register-password">Mật khẩu (ít nhất 8 ký tự)</label><input class="form-control" id="register-password" type="password" name="password" minlength="8" required autocomplete="new-password"></div>
-      <button class="btn-forest" type="submit">Tạo tài khoản <b>→</b></button>
-    </form>
-    <p class="account-register-prompt">Đã có tài khoản? <a href="<?= e($loginUrl) ?>">Đăng nhập</a></p>
+  <!-- Khung đăng ký: ảnh minh họa bên trái + thẻ form bên phải (CSS: mục .auth-* trong pages/account.css) -->
+  <div class="auth-shell">
+    <div class="auth-panel">
+      <img src="<?= e(url('assets/img/Tomato_tree.png')) ?>" alt="" width="864" height="1152" loading="lazy">
+    </div>
+    <div class="account-card account-register-card auth-card">
+      <!-- Nút chuyển Đăng nhập / Đăng ký: hai liên kết thường, không cần JavaScript -->
+      <nav class="auth-switch" id="auth-switch" data-active="register" aria-label="Chọn đăng nhập hoặc đăng ký">
+        <a class="auth-switch__link" href="<?= e($loginUrl) ?>#auth-switch">Đăng nhập</a>
+        <a class="auth-switch__link" href="<?= e(url('public/register.php?return=' . rawurlencode($returnType) . '&slug=' . rawurlencode($returnSlug))) ?>" aria-current="page">Đăng ký</a>
+      </nav>
+      <span class="eyebrow">KHU VƯỜN CỦA BẠN</span>
+      <h1 class="auth-title">Bắt đầu khu vườn của bạn</h1>
+      <p class="account-lead auth-lead">Tạo tài khoản để theo dõi lịch canh tác, ghi nhận tình trạng cây và trao đổi với cộng đồng.</p>
+
+      <?php if ($error !== ''): ?><div class="alert alert-danger auth-alert" role="alert"><?= e($error) ?></div><?php endif; ?>
+
+      <form class="auth-form" method="post" autocomplete="on">
+        <?= csrf_field() ?><input type="hidden" name="return" value="<?= e($returnType) ?>"><input type="hidden" name="return_slug" value="<?= e($returnSlug) ?>">
+        <div class="mb-3 auth-field"><label class="form-label auth-label" for="register-name">Tên hiển thị</label><div class="auth-input auth-input--user"><input class="form-control auth-control" id="register-name" name="full_name" maxlength="100" required autocomplete="name" value="<?= e($postedFullName) ?>"></div></div>
+        <div class="mb-3 auth-field"><label class="form-label auth-label" for="register-username">Tên đăng nhập</label><div class="auth-input auth-input--at"><input class="form-control auth-control" id="register-username" name="username" minlength="3" maxlength="50" required autocomplete="username" aria-describedby="register-username-hint" value="<?= e($postedUsername) ?>"></div><p class="auth-hint" id="register-username-hint">3–50 ký tự: chữ không dấu, số, dấu chấm hoặc gạch dưới.</p></div>
+        <div class="mb-3 auth-field"><label class="form-label auth-label" for="register-email">Email <span class="auth-optional">không bắt buộc</span></label><div class="auth-input auth-input--mail"><input class="form-control auth-control" id="register-email" type="email" name="email" maxlength="120" autocomplete="email" value="<?= e($postedEmail) ?>"></div></div>
+        <div class="mb-3 auth-field"><label class="form-label auth-label" for="register-password">Mật khẩu</label><div class="auth-input auth-input--lock"><input class="form-control auth-control" id="register-password" type="password" name="password" minlength="8" required autocomplete="new-password" aria-describedby="register-password-hint"></div><p class="auth-hint" id="register-password-hint">Ít nhất 8 ký tự.</p></div>
+        <!-- Ô nhập lại mật khẩu: hiện chỉ kiểm tra ở trình duyệt; máy chủ (register.php) chưa đọc trường password_confirm -->
+        <div class="mb-3 auth-field"><label class="form-label auth-label" for="register-password-confirm">Nhập lại mật khẩu</label><div class="auth-input auth-input--lock"><input class="form-control auth-control" id="register-password-confirm" type="password" name="password_confirm" required autocomplete="new-password"></div></div>
+        <button class="btn-forest auth-submit" type="submit">Tạo tài khoản <b>→</b></button>
+      </form>
+      <p class="account-register-prompt auth-foot">Đã có tài khoản? <a href="<?= e($loginUrl) ?>#auth-switch">Đăng nhập</a></p>
+    </div>
   </div>
+  <!-- Kiểm tra nhanh các ô ngay trên trình duyệt (máy chủ vẫn kiểm tra lại) -->
+  <script defer src="<?= e(url('assets/js/auth.js?v=' . filemtime(__DIR__ . '/../assets/js/auth.js'))) ?>"></script>
 </section>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

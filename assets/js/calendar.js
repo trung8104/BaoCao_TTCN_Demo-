@@ -22,7 +22,6 @@ determinate    mốc riêng của giống hữu hạn (cây thấp)
 indeterminate  mốc riêng của giống vô hạn (cần giàn cao)
 Lịch của một kế hoạch = common + danh sách của giống được chọn, rồi xếp theo ngày.
 
-Mỗi mốc gồm:
 day   = số ngày kể từ ngày gieo hạt
 title = tên công việc
 note  = ghi chú hướng dẫn

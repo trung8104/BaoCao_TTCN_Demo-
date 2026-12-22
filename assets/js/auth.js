@@ -12,6 +12,7 @@
 //   - Ô đang báo lỗi            → kiểm tra lại mỗi lần gõ, sửa đúng là lỗi biến mất ngay.
 //   - Bấm nút gửi               → kiểm tra tất cả; có lỗi thì không gửi và đưa con trỏ tới ô lỗi đầu tiên.
 // Ô bị lỗi: thêm aria-invalid="true" (CSS tô viền đỏ) và hiện câu báo lỗi có biểu tượng ngay bên dưới.
+// Ô mật khẩu có thêm nút con mắt để hiện / ẩn mật khẩu.
 // =====================================================================
 (function () {
     "use strict";
@@ -129,6 +130,38 @@
         });
     });
 
+    // ---------- Nút hiện / ẩn mật khẩu (biểu tượng con mắt) ----------
+    // Tạo bằng JavaScript nên khi tắt JavaScript sẽ không có nút bấm mà không chạy.
+    // Tên nút luôn là "Hiện mật khẩu"; aria-pressed cho trình đọc màn hình biết đang bật hay tắt.
+    var eyes = []; // các cặp { input, button } để ẩn lại mật khẩu trước khi gửi form
+
+    function setVisible(eye, visible) {
+        eye.input.type = visible ? "text" : "password";
+        eye.button.setAttribute("aria-pressed", visible ? "true" : "false");
+        eye.button.title = visible ? "Ẩn mật khẩu" : "Hiện mật khẩu"; // chữ hiện khi rê chuột
+    }
+
+    Array.prototype.forEach.call(form.querySelectorAll('input[type="password"]'), function (input) {
+        var wrap = input.closest(".auth-input");
+        if (!wrap) return;
+
+        var button = document.createElement("button");
+        button.type = "button"; // "button" để bấm vào không gửi form
+        button.className = "auth-eye";
+        button.setAttribute("aria-label", "Hiện mật khẩu");
+        button.setAttribute("aria-controls", input.id);
+
+        var eye = { input: input, button: button };
+        setVisible(eye, false);
+        button.addEventListener("click", function () {
+            setVisible(eye, input.type === "password");
+        });
+
+        wrap.classList.add("auth-input--has-eye"); // CSS chừa chỗ bên phải ô cho nút
+        wrap.appendChild(button);
+        eyes.push(eye);
+    });
+
     form.addEventListener("submit", function (event) {
         var firstInvalid = null;
         inputs.forEach(function (input) {
@@ -137,6 +170,11 @@
         if (firstInvalid) {
             event.preventDefault(); // có lỗi: không gửi form
             firstInvalid.focus();
+            return;
         }
+        // Hợp lệ, sắp gửi: ẩn lại mật khẩu để trình quản lý mật khẩu nhận đúng ô mật khẩu
+        eyes.forEach(function (eye) {
+            setVisible(eye, false);
+        });
     });
 })();
